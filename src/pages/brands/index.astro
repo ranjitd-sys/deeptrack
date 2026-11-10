@@ -1,0 +1,73 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import BrandCard from '../../components/ui/BrandCard.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import CTASection from '../../components/ui/CTASection.astro';
+import { brands } from '../../data/brands';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Our Brands', href: '/brands/' },
+];
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Deeplite Foods brands',
+  itemListElement: brands.map((brand, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: brand.name,
+    url: new URL(`/brands/${brand.slug}/`, Astro.site ?? new URL('https://www.devakfoods.com')).href,
+  })),
+};
+---
+
+<MainLayout
+  title="Our Brands | Deeplite, Devak & Shuddhi"
+  description="Explore the Deeplite Foods brand family — Deeplite, Devak and Shuddhi — each with a distinct positioning and a shared quality standard."
+  breadcrumbs={breadcrumbs}
+  structuredData={structuredData}
+>
+  <PageHero
+    eyebrow="Our brands"
+    title="Three brands. One standard."
+    description="Distinct positioning for different food occasions, brought together by a shared focus on quality, trust and taste."
+    breadcrumbs={breadcrumbs}
+  />
+
+  <section class="section-pad border-b border-brown/10 bg-ivory">
+    <div class="container-page">
+      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {brands.map((brand, index) => <BrandCard brand={brand} index={index} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad border-b border-brown/10 bg-cream">
+    <div class="container-page grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+      <div>
+        <SectionHeading
+          eyebrow="The portfolio idea"
+          title="Different roles. A shared foundation."
+          description="The brand family is designed to serve different consumer needs while keeping the same underlying commitment to quality and consistency."
+        />
+      </div>
+      <div class="space-y-5 text-[0.94rem] leading-7 text-muted">
+        <p>
+          <strong class="font-semibold text-charcoal">Deeplite</strong> carries the broad everyday range — khakhra, sweets, chikki, papad and puja oil — with a focus on familiar Indian food occasions.
+        </p>
+        <p>
+          <strong class="font-semibold text-charcoal">Shuddhi</strong> brings a purity-led identity to the portfolio, with desi ghee presented around trust and tradition.
+        </p>
+        <p>
+          <strong class="font-semibold text-charcoal">Devak</strong> represents the premium foods positioning, with range and partnership discussions handled directly with the company.
+        </p>
+        <a href="/products/" class="link-arrow mt-3">Explore the full product portfolio</a>
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+</MainLayout>

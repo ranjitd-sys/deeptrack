@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets';
+import lab from '../../assets/manufacturing/quality-lab.jpg';
+import production from '../../assets/manufacturing/production-line.jpg';
+import { manufacturingPoints } from '../../data/company';
+import Icon from '../ui/Icon.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+---
+
+<section class="section-pad border-b border-brown/10 bg-cream">
+  <div class="container-page grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+    <div>
+      <SectionHeading
+        eyebrow="Manufacturing & quality"
+        title="Made with discipline. Packed with care."
+        description="Quality is treated as a process, not a promise — from the raw materials that enter the facility to the packs that leave it."
+      />
+
+      <ul class="mt-8 space-y-3.5">
+        {manufacturingPoints.map((point) => (
+          <li class="flex items-center gap-3 text-[0.9rem] text-ink">
+            <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brown text-ivory">
+              <Icon name="check" size={12} strokeWidth={2} />
+            </span>
+            {point}
+          </li>
+        ))}
+      </ul>
+
+      <a href="/quality/" class="link-arrow mt-8">
+        See our quality approach
+        <Icon name="arrow-right" size={14} />
+      </a>
+    </div>
+
+    <div class="relative pb-14 pl-6 sm:pb-16 sm:pl-10" data-reveal>
+      <div class="relative overflow-hidden border border-brown/15">
+        <Image
+          src={production}
+          alt="Production line in operation at the manufacturing facility"
+          widths={[560, 762]}
+          sizes="(min-width: 1024px) 560px, 90vw"
+          class="h-[22rem] w-full object-cover sm:h-[28rem]"
+          loading="lazy"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-charcoal/35 via-transparent to-transparent" aria-hidden="true"></div>
+        <p class="absolute bottom-4 left-5 text-[0.58rem] font-bold uppercase tracking-[0.16em] text-ivory/75">Production discipline</p>
+      </div>
+
+      <div class="absolute bottom-0 left-0 w-[46%] max-w-[15rem] border-4 border-cream shadow-2xl sm:w-[42%]">
+        <Image
+          src={lab}
+          alt="Quality team member carrying out a laboratory check"
+          widths={[240, 380, 575]}
+          sizes="240px"
+          class="aspect-[4/5] w-full object-cover"
+          loading="lazy"
+        />
+        <p class="bg-charcoal px-3 py-2 text-[0.52rem] font-bold uppercase tracking-[0.14em] text-ivory/70">Testing & QA</p>
+      </div>
+
+      <div class="absolute bottom-20 right-0 hidden border border-gold/40 bg-ivory px-5 py-4 shadow-lg sm:block">
+        <p class="font-serif text-[0.95rem] italic text-brown">Quality. Trust. Taste.</p>
+      </div>
+    </div>
+  </div>
+</section>

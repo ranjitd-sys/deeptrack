@@ -1,0 +1,180 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import CTASection from '../components/ui/CTASection.astro';
+import DistributorForm from '../components/forms/DistributorForm.astro';
+import Icon from '../components/ui/Icon.astro';
+import type { IconName } from '../types/icons';
+import PrimaryButton from '../components/ui/PrimaryButton.astro';
+import SecondaryButton from '../components/ui/SecondaryButton.astro';
+import { distributorBenefits, distributorSteps } from '../data/company';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Distributor', href: '/distributor/' },
+];
+
+const faqs = [
+  {
+    question: 'Who can apply to become a distributor?',
+    answer:
+      'Businesses with relevant food distribution experience, suitable storage capability and an active sales network are welcome to apply. The team evaluates each application against the portfolio and the requirements of the proposed territory.',
+  },
+  {
+    question: 'Is a territory guaranteed after applying?',
+    answer:
+      'No. Territory is discussed after the initial evaluation and depends on portfolio fit, market needs and commercial alignment. Submitting an application does not create an appointment or guarantee a territory.',
+  },
+  {
+    question: 'What happens after I submit the form?',
+    answer:
+      'The Deeplite Foods team reviews the information provided. If there is a potential fit, the team will follow up to discuss the proposed territory, channel coverage and next steps.',
+  },
+  {
+    question: 'Are commercial terms discussed upfront?',
+    answer:
+      'Commercial and operational terms are discussed as part of the appointment process, after the initial evaluation and territory discussion.',
+  },
+];
+
+const supportAreas = [
+  { icon: 'users', title: 'Territory & channel planning', text: 'A structured discussion around the market, channel mix and portfolio fit.' },
+  { icon: 'document', title: 'Product & trade information', text: 'Information to help your team present the range accurately in your market.' },
+  { icon: 'chart', title: 'Launch & growth reviews', text: 'A partnership approach that looks beyond the first order to repeat demand.' },
+];
+---
+
+<MainLayout
+  title="Become a Deeplite Foods Distributor"
+  description="Apply to become a Deeplite Foods distributor. Explore the multi-category portfolio, partnership support and a clear appointment process."
+  breadcrumbs={breadcrumbs}
+>
+  <section class="relative overflow-hidden border-b border-brown/10 bg-ivory">
+    <div class="pointer-events-none absolute -right-32 -top-40 h-[38rem] w-[38rem] rounded-full border border-gold/20" aria-hidden="true"></div>
+    <div class="container-page relative grid items-end gap-12 py-14 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:py-24">
+      <div>
+        <nav aria-label="Breadcrumb" class="text-[0.66rem] font-semibold uppercase tracking-[0.13em] text-muted">
+          <ol class="flex flex-wrap items-center gap-2">
+            <li><a href="/" class="hover:text-gold">Home</a></li>
+            <li class="flex items-center gap-2"><span class="text-gold" aria-hidden="true">/</span><span class="text-brown" aria-current="page">Distributor</span></li>
+          </ol>
+        </nav>
+        <p class="eyebrow mt-8">Domestic partnerships</p>
+        <h1 class="display-xl mt-5 max-w-3xl">Become a Deeplite Foods Distributor</h1>
+        <p class="lede mt-6 max-w-2xl">
+          Build a multi-category Indian food portfolio in your territory, with brands, formats and a partnership-led appointment process behind you.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <PrimaryButton href="#apply">Start your application</PrimaryButton>
+          <SecondaryButton href="/contact/?enquiry=distributor">Talk to our team</SecondaryButton>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-px overflow-hidden border border-brown/12 bg-brown/12" data-reveal>
+        {[
+          { value: '6', label: 'Product categories' },
+          { value: '3', label: 'Brands in the family' },
+          { value: 'Pune', label: 'Manufacturing base' },
+          { value: 'India', label: 'Market focus' },
+        ].map((item) => (
+          <div class="bg-parchment p-6 sm:p-8">
+            <p class="font-serif text-[2.2rem] leading-none text-charcoal sm:text-[2.8rem]">{item.value}</p>
+            <p class="mt-2 text-[0.62rem] font-bold uppercase tracking-[0.14em] text-muted">{item.label}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad border-b border-brown/10 bg-cream">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Why partner with us"
+        title="A portfolio built for repeat demand."
+        description="Multiple categories create more reasons to buy, more shelf opportunities and more ways to build a territory."
+      />
+      <div class="mt-10 grid gap-px overflow-hidden border border-brown/12 bg-brown/12 sm:grid-cols-2 lg:grid-cols-3">
+        {distributorBenefits.map((benefit, index) => (
+          <article class="bg-parchment p-7 sm:p-8" data-reveal data-reveal-delay={String((index % 3) + 1)}>
+            <span class="flex h-11 w-11 items-center justify-center rounded-full border border-gold/35 text-brown">
+              <Icon name={benefit.icon as IconName} size={18} />
+            </span>
+            <h3 class="mt-5 font-serif text-[1.45rem] leading-tight text-charcoal">{benefit.title}</h3>
+            <p class="mt-2.5 text-[0.84rem] leading-6 text-muted">{benefit.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad border-b border-brown/10 bg-ivory">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="The process"
+        title="From application to growth."
+        description="A clear six-stage process keeps expectations aligned on both sides."
+      />
+
+      <ol class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {distributorSteps.map((step, index) => (
+          <li class="relative border border-brown/12 bg-parchment p-6 sm:p-7" data-reveal data-reveal-delay={String((index % 3) + 1)}>
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-serif text-[2.4rem] leading-none text-gold/40">{step.number}</span>
+              <span class="h-px flex-1 bg-brown/10"></span>
+            </div>
+            <h3 class="mt-5 font-serif text-[1.5rem] leading-tight text-charcoal">{step.title}</h3>
+            <p class="mt-2 text-[0.82rem] leading-6 text-muted">{step.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section-pad border-b border-brown/10 bg-cream">
+    <div class="container-page grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+      <div>
+        <SectionHeading
+          eyebrow="Partnership support"
+          title="Support that goes beyond the first order."
+          description="The focus is on building a working partnership, not just appointing a stockist."
+        />
+        <div class="mt-8 space-y-4">
+          {supportAreas.map((area) => (
+            <div class="flex gap-4 border border-brown/10 bg-parchment p-5">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ivory text-brown"><Icon name={area.icon as IconName} size={16} /></span>
+              <div>
+                <h3 class="text-sm font-semibold text-charcoal">{area.title}</h3>
+                <p class="mt-1 text-[0.78rem] leading-6 text-muted">{area.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <h2 class="font-serif text-[2rem] leading-tight text-charcoal">Common questions.</h2>
+        {faqs.map((faq, index) => (
+          <details class="group border border-brown/12 bg-parchment p-5" open={index === 0}>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-[0.9rem] font-semibold text-charcoal [&::-webkit-details-marker]:hidden">
+              {faq.question}
+              <Icon name="chevron-down" size={16} class="shrink-0 text-brown transition-transform group-open:rotate-180" />
+            </summary>
+            <p class="mt-3 text-[0.82rem] leading-6 text-muted">{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="apply" class="section-pad scroll-mt-24 border-b border-brown/10 bg-ivory">
+    <div class="container-page">
+      <DistributorForm />
+    </div>
+  </section>
+
+  <CTASection
+    eyebrow="Explore another route"
+    title="Looking beyond domestic distribution?"
+    description="Our export enquiry route is built for importers, distributors and retail partners outside India."
+  />
+</MainLayout>

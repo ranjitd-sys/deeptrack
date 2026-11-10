@@ -1,0 +1,27 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PrimaryButton from '../components/ui/PrimaryButton.astro';
+import SecondaryButton from '../components/ui/SecondaryButton.astro';
+---
+
+<MainLayout
+  title="Page not found | Deeplite Foods"
+  description="The page you are looking for could not be found. Explore Deeplite Foods products, brands and business enquiry routes."
+  noindex
+>
+  <section class="relative overflow-hidden bg-ivory">
+    <div class="pointer-events-none absolute -right-32 -top-40 h-[38rem] w-[38rem] rounded-full border border-gold/20" aria-hidden="true"></div>
+    <div class="container-page flex min-h-[60vh] flex-col justify-center py-20">
+      <p class="eyebrow">404 · Page not found</p>
+      <h1 class="display-xl mt-5 max-w-3xl">This page has left the pantry.</h1>
+      <p class="lede mt-5 max-w-xl">
+        The page you are looking for may have moved or no longer exists. Explore the product portfolio, our brands or contact the team.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <PrimaryButton href="/">Back to home</PrimaryButton>
+        <SecondaryButton href="/products/">Explore products</SecondaryButton>
+        <a href="/contact/" class="inline-flex min-h-[3.15rem] items-center px-4 text-[0.7rem] font-bold uppercase tracking-[0.14em] text-brown hover:text-charcoal">Contact us</a>
+      </div>
+    </div>
+  </section>
+</MainLayout>

@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import khakhra from '../../assets/products/khakhra-masala-munch.png';
+import ghee from '../../assets/products/ghee-1l-yellow.png';
+import rasogulla from '../../assets/products/rasogulla-1l.png';
+import PrimaryButton from './PrimaryButton.astro';
+import SecondaryButton from './SecondaryButton.astro';
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  class?: string;
+}
+
+const {
+  eyebrow = 'Start a conversation',
+  title = 'Let’s build the next chapter of Indian food together.',
+  description = 'Whether you are building distribution in India or exploring an international supply partnership, our team would like to hear from you.',
+  class: className = '',
+} = Astro.props;
+---
+
+<section class:list={['relative overflow-hidden bg-charcoal text-ivory', className]}>
+  <div class="pointer-events-none absolute -left-24 bottom-[-14rem] h-[32rem] w-[32rem] rounded-full border border-gold/25" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute left-10 bottom-[-8rem] h-[20rem] w-[20rem] rounded-full border border-gold/15" aria-hidden="true"></div>
+
+  <div class="container-page relative grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:py-24">
+    <div data-reveal>
+      <p class="eyebrow eyebrow-light">{eyebrow}</p>
+      <h2 class="display-lg mt-5 max-w-3xl text-ivory">{title}</h2>
+      <p class="lede mt-5 max-w-xl text-white/62">{description}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <PrimaryButton href="/distributor/" light>Become a Distributor</PrimaryButton>
+        <SecondaryButton href="/exports/" light>Export With Us</SecondaryButton>
+        <a href="/contact/" class="inline-flex min-h-[3.15rem] items-center px-4 text-[0.7rem] font-bold uppercase tracking-[0.14em] text-white/65 transition-colors hover:text-gold-soft">
+          Contact Our Team
+        </a>
+      </div>
+    </div>
+
+    <div class="relative mx-auto h-[22rem] w-full max-w-lg sm:h-[27rem]" aria-hidden="true">
+      <div class="absolute inset-6 rounded-full border border-gold/25"></div>
+      <Image src={rasogulla} alt="" widths={[180, 260]} sizes="200px" class="product-shot absolute bottom-2 right-10 w-[38%] max-w-[190px]" />
+      <Image src={khakhra} alt="" widths={[180, 260]} sizes="220px" class="product-shot absolute left-4 top-7 w-[36%] max-w-[190px] -rotate-6" />
+      <Image src={ghee} alt="" widths={[160, 240]} sizes="180px" class="product-shot absolute bottom-10 left-14 w-[30%] max-w-[165px] rotate-3" />
+    </div>
+  </div>
+</section>

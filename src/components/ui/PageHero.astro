@@ -1,0 +1,52 @@
+---
+import Breadcrumbs from '../layout/Breadcrumbs.astro';
+
+interface Breadcrumb {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  breadcrumbs?: Breadcrumb[];
+  tone?: 'light' | 'dark';
+  class?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  description,
+  breadcrumbs = [],
+  tone = 'light',
+  class: className = '',
+} = Astro.props;
+---
+
+<section
+  class:list={[
+    'relative overflow-hidden border-b',
+    tone === 'light' ? 'border-brown/10 bg-ivory' : 'border-white/10 bg-charcoal',
+    className,
+  ]}
+>
+  <div class="pointer-events-none absolute -right-28 -top-44 h-[34rem] w-[34rem] rounded-full border border-gold/25" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -right-10 -top-24 h-[22rem] w-[22rem] rounded-full border border-gold/15" aria-hidden="true"></div>
+
+  <div class="container-page relative py-14 sm:py-20 lg:py-24">
+    {breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} tone={tone === 'dark' ? 'light' : 'dark'} />}
+    <div class="mt-8 max-w-4xl">
+      {eyebrow && <p class:list={['eyebrow', tone === 'dark' && 'eyebrow-light']}>{eyebrow}</p>}
+      <h1 class:list={['display-lg mt-4', tone === 'dark' ? 'text-ivory' : 'text-charcoal']}>{title}</h1>
+      {description && (
+        <p class:list={['lede mt-6 max-w-2xl', tone === 'dark' && 'text-white/65']}>{description}</p>
+      )}
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <slot name="actions" />
+      </div>
+    </div>
+    <slot />
+  </div>
+</section>

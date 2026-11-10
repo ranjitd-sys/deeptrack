@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import bowl from '../../assets/company/soan-papdi-bowl.jpg';
+import Icon from '../ui/Icon.astro';
+---
+
+<section class="section-pad border-b border-brown/10 bg-ivory">
+  <div class="container-page grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
+    <div class="relative order-2 lg:order-1" data-reveal>
+      <div class="overflow-hidden border border-brown/12">
+        <Image
+          src={bowl}
+          alt="Soan papdi pieces in a ceramic bowl"
+          widths={[360, 560, 760]}
+          sizes="(min-width: 1024px) 520px, 90vw"
+          class="aspect-[4/4.4] w-full object-cover"
+          loading="lazy"
+        />
+      </div>
+      <div class="absolute -bottom-6 -right-4 max-w-[16rem] border border-gold/40 bg-ivory px-6 py-5 shadow-xl sm:right-6">
+        <Icon name="quote" size={20} class="text-gold" />
+        <p class="mt-2 font-serif text-[1.1rem] italic leading-snug text-brown">Quality. Trust. Taste.</p>
+      </div>
+    </div>
+
+    <div class="order-1 lg:order-2">
+      <p class="eyebrow">About Deeplite Foods</p>
+      <h2 class="display-lg mt-4">Indian food roots. A modern food company mindset.</h2>
+      <p class="lede mt-5">
+        Deeplite Foods is a Pune-based Indian food company with a portfolio of brands and a simple belief: quality products, authentic taste and strong distribution.
+      </p>
+      <p class="mt-4 text-sm leading-7 text-muted">
+        The business brings together manufacturing, a multi-category product range and a partnership-led approach to domestic and international growth. Its brands are positioned for different food occasions, while sharing a common standard.
+      </p>
+
+      <div class="mt-7 grid grid-cols-2 gap-4 border-t border-brown/12 pt-6">
+        <div>
+          <p class="font-serif text-[1.6rem] text-charcoal">Deeplite</p>
+          <p class="mt-1 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-muted">Authentic food products</p>
+        </div>
+        <div>
+          <p class="font-serif text-[1.6rem] text-charcoal">Devak · Shuddhi</p>
+          <p class="mt-1 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-muted">Premium & purity-led</p>
+        </div>
+      </div>
+
+      <a href="/about/" class="link-arrow mt-8">
+        Read our story
+        <Icon name="arrow-right" size={14} />
+      </a>
+    </div>
+  </div>
+</section>

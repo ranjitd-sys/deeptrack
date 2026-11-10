@@ -1,0 +1,32 @@
+---
+import { whyDeeplite } from '../../data/company';
+import Icon from '../ui/Icon.astro';
+import type { IconName } from '../../types/icons';
+import SectionHeading from '../ui/SectionHeading.astro';
+---
+
+<section class="section-pad border-b border-brown/10 bg-ivory">
+  <div class="container-page">
+    <SectionHeading
+      eyebrow="Why Deeplite Foods"
+      title="Built on the things that matter."
+      description="A product-led business with a clear point of view: authentic taste, dependable quality and a portfolio that earns repeat trust."
+      align="center"
+    />
+
+    <div class="mt-12 grid gap-px overflow-hidden border border-brown/12 bg-brown/12 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
+      {whyDeeplite.map((item, index) => (
+        <article class="bg-parchment p-7 sm:p-9" data-reveal data-reveal-delay={String((index % 3) + 1)}>
+          <div class="flex items-start justify-between gap-4">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-full border border-gold/35 bg-ivory text-brown">
+              <Icon name={item.icon as IconName} size={20} />
+            </span>
+            <span class="font-serif text-[0.9rem] italic text-gold">{String(index + 1).padStart(2, '0')}</span>
+          </div>
+          <h3 class="mt-6 font-serif text-[1.6rem] leading-tight text-charcoal">{item.title}</h3>
+          <p class="mt-3 text-[0.86rem] leading-6 text-muted">{item.text}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

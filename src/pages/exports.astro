@@ -1,0 +1,186 @@
+---
+import { Image } from 'astro:assets';
+import MainLayout from '../layouts/MainLayout.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import ExportEnquiryForm from '../components/forms/ExportEnquiryForm.astro';
+import Icon from '../components/ui/Icon.astro';
+import type { IconName } from '../types/icons';
+import PrimaryButton from '../components/ui/PrimaryButton.astro';
+import SecondaryButton from '../components/ui/SecondaryButton.astro';
+import khakhra from '../assets/products/khakhra-masala-munch.png';
+import soan from '../assets/products/soan-papdi-plain.png';
+import rasogulla from '../assets/products/rasogulla-1l.png';
+import oil from '../assets/products/puja-oil-900ml.png';
+import { categories } from '../data/categories';
+import { exportPartnerTypes } from '../data/company';
+import { site } from '../data/site';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Exports', href: '/exports/' },
+];
+
+const supportPoints = [
+  'Product selection by category, flavour and pack format',
+  'Consumer and bulk formats across the portfolio',
+  'Labelling and market requirement discussions',
+  'Indicative volume and supply planning',
+];
+---
+
+<MainLayout
+  title="Exports | Indian Foods for Global Markets"
+  description="Explore export partnership opportunities with Deeplite Foods — an Indian food portfolio for importers, distributors, retail chains and foodservice partners."
+  breadcrumbs={breadcrumbs}
+>
+  <section class="relative overflow-hidden bg-charcoal text-ivory">
+    <div class="pointer-events-none absolute -left-36 top-0 h-[38rem] w-[38rem] rounded-full border border-gold/15" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -right-24 bottom-[-18rem] h-[38rem] w-[38rem] rounded-full border border-gold/20" aria-hidden="true"></div>
+
+    <div class="container-page relative grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:py-24">
+      <div>
+        <nav aria-label="Breadcrumb" class="text-[0.66rem] font-semibold uppercase tracking-[0.13em] text-white/50">
+          <ol class="flex flex-wrap items-center gap-2">
+            <li><a href="/" class="hover:text-gold-soft">Home</a></li>
+            <li class="flex items-center gap-2"><span class="text-gold" aria-hidden="true">/</span><span class="text-white/80" aria-current="page">Exports</span></li>
+          </ol>
+        </nav>
+        <p class="eyebrow eyebrow-light mt-8">Export opportunities</p>
+        <h1 class="display-xl mt-5 max-w-3xl text-ivory">Indian Foods.<br /><span class="text-gold-soft">Global Markets.</span></h1>
+        <p class="lede mt-6 max-w-2xl text-white/62">
+          A long-term Indian food supply partner for importers, distributors, wholesalers, retail chains, Indian grocery networks and foodservice businesses.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <PrimaryButton href="#export-enquiry" light>Become an Export Partner</PrimaryButton>
+          <SecondaryButton href="/products/" light>Explore the portfolio</SecondaryButton>
+        </div>
+      </div>
+
+      <div class="relative mx-auto h-[24rem] w-full max-w-[31rem] sm:h-[31rem]" data-reveal aria-hidden="true">
+        <div class="absolute inset-[5%] rounded-full border border-gold/25"></div>
+        <div class="absolute inset-[17%] rounded-full border border-white/10"></div>
+        <div class="absolute inset-x-[12%] bottom-2 top-8 bg-[radial-gradient(circle_at_50%_70%,rgba(181,138,69,0.18),transparent_60%)]"></div>
+        <Image src={soan} alt="" widths={[180, 260]} sizes="200px" class="product-shot absolute left-[14%] top-[5%] w-[34%] max-w-[11rem] -rotate-6" />
+        <Image src={khakhra} alt="" widths={[160, 250]} sizes="190px" class="product-shot absolute right-[5%] top-[18%] w-[31%] max-w-[10rem] rotate-6" />
+        <Image src={rasogulla} alt="" widths={[160, 240]} sizes="180px" class="product-shot absolute bottom-[12%] left-[8%] w-[29%] max-w-[9.5rem] rotate-3" />
+        <Image src={oil} alt="" widths={[90, 130]} sizes="100px" class="product-shot absolute bottom-[8%] right-[16%] w-[17%] max-w-[5.5rem] -rotate-3" />
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 border border-white/12 bg-charcoal/80 px-4 py-2 text-[0.55rem] font-bold uppercase tracking-[0.18em] text-gold-soft backdrop-blur">
+          Consumer & bulk formats
+        </div>
+        <span class="absolute right-2 top-2 flex h-11 w-11 items-center justify-center rounded-full border border-gold/30 text-gold-soft">
+          <Icon name="globe" size={19} />
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad border-b border-brown/10 bg-ivory">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Why partner"
+        title="An Indian food portfolio, built for long-term supply."
+        description="A relationship that combines product breadth, manufacturing and a clear commercial conversation."
+        align="center"
+      />
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {[
+          { icon: 'grid', title: 'Diversified portfolio', text: 'Six categories spanning snacks, sweets, pantry staples and puja oil.' },
+          { icon: 'sparkle', title: 'Multiple brand identities', text: 'Deeplite, Shuddhi and the wider brand family for different price and positioning needs.' },
+          { icon: 'box', title: 'Consumer & bulk formats', text: 'Pack options from impulse packs to family and foodservice formats.' },
+          { icon: 'handshake', title: 'Long-term thinking', text: 'A partnership-led approach to supply, market fit and repeat demand.' },
+        ].map((item, index) => (
+          <article class="border border-brown/12 bg-parchment p-6" data-reveal data-reveal-delay={String((index % 4) + 1)}>
+            <span class="flex h-11 w-11 items-center justify-center rounded-full border border-gold/35 text-brown"><Icon name={item.icon as IconName} size={18} /></span>
+            <h2 class="mt-5 font-serif text-[1.4rem] leading-tight text-charcoal">{item.title}</h2>
+            <p class="mt-2 text-[0.82rem] leading-6 text-muted">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad border-b border-brown/10 bg-cream">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Target partners"
+        title="Who we would like to hear from."
+        description="The export conversation starts with the market and the channel you serve."
+      />
+      <div class="mt-10 grid gap-px overflow-hidden border border-brown/12 bg-brown/12 sm:grid-cols-2 lg:grid-cols-3">
+        {exportPartnerTypes.map((partner, index) => (
+          <article class="bg-parchment p-7" data-reveal data-reveal-delay={String((index % 3) + 1)}>
+            <span class="flex h-10 w-10 items-center justify-center rounded-full border border-gold/35 text-brown"><Icon name={partner.icon as IconName} size={17} /></span>
+            <h2 class="mt-5 font-serif text-[1.35rem] leading-tight text-charcoal">{partner.title}</h2>
+            <p class="mt-2 text-[0.8rem] leading-6 text-muted">{partner.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad border-b border-brown/10 bg-ivory">
+    <div class="container-page">
+      <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <SectionHeading eyebrow="Portfolio for export" title="Categories to start the conversation." />
+        <a href="/products/" class="link-arrow pb-1">View all products <Icon name="arrow-right" size={14} /></a>
+      </div>
+      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {categories.map((category, index) => (
+          <a href={`/products/?category=${category.slug}`} class="group flex items-center gap-5 border border-brown/12 bg-parchment p-4 transition-colors hover:border-gold/50" data-reveal data-reveal-delay={String((index % 3) + 1)}>
+            <div class="flex h-24 w-24 shrink-0 items-center justify-center bg-cream p-2">
+              <Image src={category.images[0].image} alt={category.images[0].alt} widths={[120, 180]} sizes="100px" class="product-shot max-h-full w-auto max-w-full object-contain" />
+            </div>
+            <div>
+              <p class="text-[0.56rem] font-bold uppercase tracking-[0.14em]" style={`color:${category.accent}`}>{category.eyebrow}</p>
+              <h2 class="mt-1 font-serif text-[1.45rem] leading-tight text-charcoal">{category.name}</h2>
+              <p class="mt-1 text-[0.76rem] leading-5 text-muted">{category.description}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad border-b border-brown/10 bg-cream">
+    <div class="container-page grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+      <div>
+        <SectionHeading
+          eyebrow="Packaging & supply"
+          title="Details are agreed market by market."
+          description="The catalogue shows the current consumer and bulk formats. Export-specific packaging, labelling and documentation requirements are discussed as part of the enquiry."
+        />
+        <a href={site.catalogue.href} download class="btn btn-secondary mt-7">Download the catalogue <Icon name="download" size={14} /></a>
+      </div>
+      <div class="border border-brown/12 bg-parchment p-7 sm:p-9">
+        <p class="text-[0.6rem] font-bold uppercase tracking-[0.17em] text-gold">What we can discuss</p>
+        <ul class="mt-5 space-y-4">
+          {supportPoints.map((point) => (
+            <li class="flex items-start gap-3 text-[0.88rem] leading-6 text-ink">
+              <Icon name="check" size={14} class="mt-1 shrink-0 text-gold" />
+              {point}
+            </li>
+          ))}
+        </ul>
+        <p class="mt-6 border-t border-brown/10 pt-4 text-[0.72rem] leading-5 text-muted">
+          Market-specific certifications, compliance requirements and active market information are confirmed by the company during the enquiry process.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="export-enquiry" class="section-pad scroll-mt-24 border-b border-brown/10 bg-ivory">
+    <div class="container-page">
+      <ExportEnquiryForm />
+    </div>
+  </section>
+
+  <section class="section-pad-sm border-b border-brown/10 bg-cream">
+    <div class="container-page flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+      <div>
+        <p class="eyebrow">Need more context?</p>
+        <p class="mt-3 max-w-xl font-serif text-[1.8rem] leading-tight text-charcoal">Talk to our team about your market.</p>
+      </div>
+      <a href="/contact/?enquiry=export" class="btn btn-primary">Contact our team <Icon name="arrow-right" size={14} /></a>
+    </div>
+  </section>
+</MainLayout>

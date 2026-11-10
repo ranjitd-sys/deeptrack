@@ -1,0 +1,26 @@
+---
+import { brands } from '../../data/brands';
+import BrandCard from '../ui/BrandCard.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Icon from '../ui/Icon.astro';
+---
+
+<section class="section-pad border-b border-brown/10 bg-ivory">
+  <div class="container-page">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+      <SectionHeading
+        eyebrow="Our brands"
+        title="Three brands, one standard."
+        description="Distinct positioning for different food occasions, brought together by a shared focus on quality, trust and taste."
+      />
+      <a href="/brands/" class="link-arrow shrink-0 pb-1">
+        Explore all brands
+        <Icon name="arrow-right" size={14} />
+      </a>
+    </div>
+
+    <div class="mt-10 grid gap-5 md:grid-cols-2 lg:mt-14 lg:grid-cols-3">
+      {brands.map((brand, index) => <BrandCard brand={brand} index={index} />)}
+    </div>
+  </div>
+</section>

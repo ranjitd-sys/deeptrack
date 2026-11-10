@@ -1,0 +1,107 @@
+---
+import { Image } from 'astro:assets';
+import plate from '../../assets/company/hero-sweets-plate.png';
+import khakhra from '../../assets/products/khakhra-masala-munch.png';
+import ghee from '../../assets/products/ghee-1l-yellow.png';
+import rasogulla from '../../assets/products/rasogulla-1l.png';
+import PrimaryButton from '../ui/PrimaryButton.astro';
+import SecondaryButton from '../ui/SecondaryButton.astro';
+import Icon from '../ui/Icon.astro';
+---
+
+<section class="relative overflow-hidden border-b border-brown/10 bg-ivory">
+  <div class="pointer-events-none absolute -left-60 top-20 h-[42rem] w-[42rem] rounded-full border border-gold/15" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute left-0 top-0 h-full w-1/2 bg-[radial-gradient(circle_at_20%_30%,rgba(216,189,131,0.14),transparent_58%)]" aria-hidden="true"></div>
+
+  <div class="container-page relative grid gap-10 py-12 sm:py-16 lg:min-h-[calc(100svh-7.6rem)] lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:gap-14 lg:py-16">
+    <div class="relative z-10 max-w-2xl">
+      <p class="eyebrow">Deeplite Foods · Indian food manufacturing</p>
+      <h1 class="display-xl mt-6 text-charcoal">
+        Authentic Indian Foods.<br />
+        Built for India.<br />
+        <span class="text-italic-accent">Ready for the World.</span>
+      </h1>
+      <p class="lede mt-7 max-w-xl">
+        Deeplite Foods brings together authentic Indian food products, established brands and a growing portfolio built for modern retail, domestic distribution and international partnerships.
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <PrimaryButton href="/distributor/">Become a Distributor</PrimaryButton>
+        <SecondaryButton href="/exports/">Export With Us</SecondaryButton>
+      </div>
+
+      <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-brown/12 pt-6">
+        <p class="flex items-center gap-2 text-[0.64rem] font-semibold uppercase tracking-[0.13em] text-muted">
+          <Icon name="sparkle" size={14} class="text-gold" /> Three brands
+        </p>
+        <p class="flex items-center gap-2 text-[0.64rem] font-semibold uppercase tracking-[0.13em] text-muted">
+          <Icon name="grid" size={14} class="text-gold" /> Six product categories
+        </p>
+        <p class="flex items-center gap-2 text-[0.64rem] font-semibold uppercase tracking-[0.13em] text-muted">
+          <Icon name="globe" size={14} class="text-gold" /> Distribution & export enquiries
+        </p>
+      </div>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-[35rem] lg:max-w-none" data-reveal>
+      <div class="relative min-h-[26rem] overflow-hidden bg-charcoal p-5 sm:min-h-[32rem] sm:p-7 lg:min-h-[35rem]">
+        <div class="pointer-events-none absolute -right-28 -top-36 h-[30rem] w-[30rem] rounded-full border border-gold/30" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute -right-10 -top-16 h-[20rem] w-[20rem] rounded-full border border-gold/20" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-[radial-gradient(circle_at_50%_90%,rgba(181,138,69,0.22),transparent_62%)]" aria-hidden="true"></div>
+
+        <div class="relative z-10 flex items-start justify-between gap-4">
+          <div>
+            <p class="text-[0.58rem] font-bold uppercase tracking-[0.22em] text-gold-soft">From the product catalogue</p>
+            <p class="mt-2 max-w-[13rem] font-serif text-[1.35rem] leading-tight text-ivory">A portfolio made for Indian kitchens.</p>
+          </div>
+          <span class="mt-1 hidden h-10 w-10 items-center justify-center rounded-full border border-white/20 text-ivory/60 sm:flex">
+            <Icon name="arrow-up-right" size={16} />
+          </span>
+        </div>
+
+        <div class="absolute inset-x-4 bottom-2 top-32 sm:inset-x-6 sm:bottom-3 sm:top-36" aria-hidden="true">
+          <Image
+            src={plate}
+            alt=""
+            widths={[420, 674]}
+            sizes="(min-width: 1024px) 480px, 80vw"
+            class="product-shot absolute bottom-[4%] left-1/2 w-[92%] max-w-[34rem] -translate-x-1/2"
+            loading="eager"
+            fetchpriority="high"
+          />
+          <Image
+            src={khakhra}
+            alt=""
+            widths={[160, 250]}
+            sizes="180px"
+            class="product-shot absolute bottom-[22%] left-[2%] w-[27%] max-w-[10.5rem] -rotate-[9deg] sm:left-[4%] sm:w-[24%]"
+          />
+          <Image
+            src={ghee}
+            alt=""
+            widths={[120, 180]}
+            sizes="130px"
+            class="product-shot absolute right-[3%] top-[22%] w-[20%] max-w-[8.5rem] rotate-[5deg] sm:right-[5%]"
+          />
+          <Image
+            src={rasogulla}
+            alt=""
+            widths={[110, 170]}
+            sizes="120px"
+            class="product-shot absolute bottom-[6%] right-[3%] w-[18%] max-w-[7rem] -rotate-[4deg] sm:right-[4%]"
+          />
+        </div>
+
+        <div class="absolute bottom-4 left-5 right-5 z-10 flex items-center justify-between border-t border-white/10 pt-3 text-[0.55rem] uppercase tracking-[0.17em] text-white/45">
+          <span>Deeplite · Shuddhi</span>
+          <span>Pune, India</span>
+        </div>
+      </div>
+
+      <div class="absolute -bottom-4 -left-3 hidden border border-brown/15 bg-ivory px-5 py-4 shadow-xl sm:block">
+        <p class="font-serif text-[1.05rem] italic text-brown">Quality. Trust. Taste.</p>
+        <p class="mt-1 text-[0.55rem] font-bold uppercase tracking-[0.16em] text-muted">The Deeplite Foods standard</p>
+      </div>
+    </div>
+  </div>
+</section>

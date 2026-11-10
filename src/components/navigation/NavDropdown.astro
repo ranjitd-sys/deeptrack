@@ -1,0 +1,53 @@
+---
+import Icon from '../ui/Icon.astro';
+import type { NavItem } from '../../data/navigation';
+
+interface Props {
+  item: NavItem;
+  currentPath: string;
+  mobile?: boolean;
+}
+
+const { item, currentPath, mobile = false } = Astro.props;
+const isActive = currentPath.startsWith('/brands');
+---
+
+{!mobile && (
+  <details class="relative" data-nav-dropdown>
+    <summary
+      class:list={['nav-link cursor-pointer list-none gap-1.5 [&::-webkit-details-marker]:hidden', isActive && 'text-brown']}
+      aria-current={isActive ? 'page' : undefined}
+    >
+      {item.label}
+      <Icon name="chevron-down" size={13} strokeWidth={1.8} class="transition-transform duration-200 group-open:rotate-180" />
+    </summary>
+    <div class="absolute left-0 top-full z-50 w-80 translate-y-1 border border-brown/15 bg-ivory p-2 shadow-[0_24px_60px_rgba(36,34,31,0.16)]">
+      {item.children?.map((child) => (
+        <a
+          href={child.href}
+          class="block border-l-2 border-transparent px-4 py-3 transition-colors hover:border-gold hover:bg-cream"
+          aria-current={currentPath === child.href ? 'page' : undefined}
+        >
+          <span class="block font-serif text-[1.05rem] leading-tight text-charcoal">{child.label}</span>
+          {child.description && <span class="mt-1 block text-[0.72rem] leading-relaxed text-muted">{child.description}</span>}
+        </a>
+      ))}
+    </div>
+  </details>
+)}
+
+{mobile && (
+  <details class="border-b border-brown/10 py-1">
+    <summary class="flex cursor-pointer list-none items-center justify-between py-3 text-[0.82rem] font-semibold uppercase tracking-[0.12em] text-charcoal [&::-webkit-details-marker]:hidden">
+      {item.label}
+      <Icon name="chevron-down" size={16} />
+    </summary>
+    <div class="pb-3 pl-3">
+      {item.children?.map((child) => (
+        <a href={child.href} class="block border-l border-brown/15 py-2.5 pl-4 text-sm text-ink" aria-current={currentPath === child.href ? 'page' : undefined}>
+          {child.label}
+        </a>
+      ))}
+    </div>
+  </details>
+)}

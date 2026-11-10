@@ -1,0 +1,82 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import ProductFilter from '../../components/products/ProductFilter.astro';
+import ProductGrid from '../../components/products/ProductGrid.astro';
+import CTASection from '../../components/ui/CTASection.astro';
+import PrimaryButton from '../../components/ui/PrimaryButton.astro';
+import SecondaryButton from '../../components/ui/SecondaryButton.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { products } from '../../data/products';
+import { site } from '../../data/site';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Products', href: '/products/' },
+];
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Deeplite Foods product portfolio',
+  numberOfItems: products.length,
+  itemListElement: products.map((product, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: product.name,
+    url: new URL(`/products/${product.slug}/`, Astro.site ?? new URL('https://www.devakfoods.com')).href,
+  })),
+};
+---
+
+<MainLayout
+  title="Products | Deeplite Foods B2B Catalogue"
+  description="Explore the Deeplite Foods product portfolio — khakhra, sweets, ghee, chikki, papad and puja oil, with variants and pack formats."
+  breadcrumbs={breadcrumbs}
+  structuredData={structuredData}
+>
+  <PageHero
+    eyebrow="The portfolio"
+    title="A working catalogue for retail, distribution and export."
+    description="Browse the current Deeplite Foods range by category and brand. Every product below is backed by pack shots from the company catalogue."
+    breadcrumbs={breadcrumbs}
+  >
+    <div slot="actions" class="flex flex-wrap gap-3">
+      <PrimaryButton href={site.catalogue.href} external>Download B2B Catalogue</PrimaryButton>
+      <SecondaryButton href="/contact/?enquiry=product">Product enquiry</SecondaryButton>
+    </div>
+  </PageHero>
+
+  <section class="section-pad-sm border-b border-brown/10 bg-ivory">
+    <div class="container-page">
+      <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p class="eyebrow">Browse products</p>
+          <p class="mt-2 font-serif text-[1.8rem] leading-tight text-charcoal">Find the right range for your market.</p>
+        </div>
+        <p class="text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-muted">
+          {products.length} product lines · {products.reduce((count, product) => count + Math.max(product.variants.length, 1), 0)} variants
+        </p>
+      </div>
+
+      <ProductFilter />
+
+      <div class="mt-8">
+        <ProductGrid products={products} />
+      </div>
+
+      <div class="mt-10 grid gap-6 border border-brown/12 bg-cream p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
+        <div>
+          <p class="text-[0.6rem] font-bold uppercase tracking-[0.17em] text-gold">Bulk, private label & custom requirements</p>
+          <h2 class="mt-2 font-serif text-[1.8rem] leading-tight text-charcoal">Need a format that is not shown here?</h2>
+          <p class="mt-2 max-w-2xl text-sm leading-6 text-muted">
+            Institutional supply, bulk packs and specific range requirements can be discussed directly with our team.
+          </p>
+        </div>
+        <a href="/contact/?enquiry=corporate" class="btn btn-primary shrink-0">Talk to our team <Icon name="arrow-right" size={14} /></a>
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+</MainLayout>

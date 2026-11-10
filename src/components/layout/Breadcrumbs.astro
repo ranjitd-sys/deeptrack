@@ -1,0 +1,29 @@
+---
+interface BreadcrumbItem {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  items: BreadcrumbItem[];
+  tone?: 'dark' | 'light';
+  class?: string;
+}
+
+const { items, tone = 'dark', class: className = '' } = Astro.props;
+---
+
+<nav aria-label="Breadcrumb" class={className}>
+  <ol class:list={['flex flex-wrap items-center gap-2 text-[0.66rem] font-semibold uppercase tracking-[0.13em]', tone === 'light' ? 'text-white/55' : 'text-muted']}>
+    {items.map((item, index) => (
+      <li class="flex items-center gap-2">
+        {index > 0 && <span aria-hidden="true" class="text-gold">/</span>}
+        {index === items.length - 1 ? (
+          <span aria-current="page" class:list={[tone === 'light' ? 'text-white/80' : 'text-brown']}>{item.label}</span>
+        ) : (
+          <a href={item.href} class="transition-colors hover:text-gold">{item.label}</a>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>

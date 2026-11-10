@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import type { Product } from '../../data/products';
+import { brands } from '../../data/brands';
+import { getCategory } from '../../data/categories';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  product: Product;
+  index?: number;
+}
+
+const { product, index = 0 } = Astro.props;
+const brand = brands.find((item) => item.slug === product.brand);
+const category = getCategory(product.category);
+const detailLabel = product.variants.length > 0 ? `${product.variants.length} flavours` : `${product.packSizes.length} pack sizes`;
+const searchText = [
+  product.name,
+  product.slug,
+  product.brand,
+  brand?.name,
+  product.category,
+  category?.name,
+  product.summary,
+  ...product.variants,
+  ...product.packSizes,
+]
+  .filter(Boolean)
+  .join(' ')
+  .toLowerCase();
+---
+
+<article
+  class="group relative flex h-full flex-col overflow-hidden border border-brown/12 bg-parchment transition-all duration-300 hover:-translate-y-1 hover:border-gold/50 hover:shadow-[0_28px_50px_rgba(36,34,31,0.09)]"
+  data-product-card
+  data-category={product.category}
+  data-brand={product.brand}
+  data-search={searchText}
+  data-reveal
+  data-reveal-delay={String((index % 3) + 1)}
+>
+  <a href={`/products/${product.slug}/`} class="flex h-full flex-col">
+    <div class="relative flex aspect-[4/4.4] items-center justify-center overflow-hidden bg-cream px-7 py-8">
+      <div class="pointer-events-none absolute inset-x-8 bottom-8 h-16 rounded-[50%] bg-brown/10 blur-2xl" aria-hidden="true"></div>
+      <Image
+        src={product.image}
+        alt={product.imageAlt}
+        widths={[180, 260, 360]}
+        sizes="(min-width: 1024px) 300px, (min-width: 640px) 45vw, 70vw"
+        class="product-shot relative z-10 max-h-full w-auto max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.035]"
+        loading="lazy"
+      />
+      <span class="absolute left-4 top-4 border border-brown/15 bg-ivory/90 px-2.5 py-1 text-[0.58rem] font-bold uppercase tracking-[0.13em] text-brown backdrop-blur">
+        {brand?.name ?? 'Deeplite'}
+      </span>
+    </div>
+
+    <div class="flex flex-1 flex-col p-5 sm:p-6">
+      <p class="font-sans text-[0.6rem] font-bold uppercase tracking-[0.16em] text-gold">{category?.name}</p>
+      <h3 class="mt-2 font-serif text-[1.6rem] leading-tight text-charcoal">{product.name}</h3>
+      <p class="mt-2 flex-1 text-[0.82rem] leading-6 text-muted">{product.summary}</p>
+      <div class="mt-5 flex items-center justify-between gap-4 border-t border-brown/10 pt-4">
+        <span class="text-[0.63rem] font-semibold uppercase tracking-[0.12em] text-muted">{detailLabel}</span>
+        <span class="inline-flex items-center gap-1.5 text-[0.63rem] font-bold uppercase tracking-[0.12em] text-brown">
+          Details
+          <Icon name="arrow-right" size={12} class="transition-transform duration-200 group-hover:translate-x-1" />
+        </span>
+      </div>
+    </div>
+  </a>
+</article>

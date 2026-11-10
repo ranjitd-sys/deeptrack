@@ -1,0 +1,169 @@
+---
+import { Image } from 'astro:assets';
+import MainLayout from '../../layouts/MainLayout.astro';
+import Breadcrumbs from '../../components/layout/Breadcrumbs.astro';
+import ProductCard from '../../components/products/ProductCard.astro';
+import CTASection from '../../components/ui/CTASection.astro';
+import PrimaryButton from '../../components/ui/PrimaryButton.astro';
+import SecondaryButton from '../../components/ui/SecondaryButton.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { products, getRelatedProducts } from '../../data/products';
+import { brands } from '../../data/brands';
+import { getCategory } from '../../data/categories';
+import { site } from '../../data/site';
+
+export function getStaticPaths() {
+  return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+
+const { product } = Astro.props;
+const brand = brands.find((item) => item.slug === product.brand);
+const category = getCategory(product.category);
+const related = getRelatedProducts(product);
+const productUrl = new URL(`/products/${product.slug}/`, Astro.site ?? new URL('https://www.devakfoods.com'));
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Products', href: '/products/' },
+  { label: product.name, href: `/products/${product.slug}/` },
+];
+
+const description = `${product.name} from Deeplite Foods — ${product.summary} Explore variants, pack formats and B2B enquiry details.`;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: product.name,
+  description: product.description,
+  image: new URL(product.image.src, Astro.site ?? new URL('https://www.devakfoods.com')).href,
+  category: category?.name,
+  brand: {
+    '@type': 'Brand',
+    name: brand?.name,
+  },
+  url: productUrl.href,
+  additionalProperty: product.packSizes.map((size) => ({
+    '@type': 'PropertyValue',
+    name: 'Pack format',
+    value: size,
+  })),
+};
+---
+
+<MainLayout title={`${product.name} | Deeplite Foods`} description={description} breadcrumbs={breadcrumbs} structuredData={structuredData}>
+  <section class="border-b border-brown/10 bg-ivory">
+    <div class="container-page py-10 sm:py-14">
+      <Breadcrumbs items={breadcrumbs} />
+
+      <div class="mt-9 grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+        <div class="relative flex min-h-[24rem] items-center justify-center overflow-hidden border border-brown/12 bg-cream p-8 sm:min-h-[32rem] sm:p-14" data-reveal>
+          <div class="pointer-events-none absolute inset-x-12 bottom-10 h-20 rounded-[50%] bg-brown/10 blur-2xl" aria-hidden="true"></div>
+          <Image
+            src={product.image}
+            alt={product.imageAlt}
+            widths={[220, 320, 460]}
+            sizes="(min-width: 1024px) 460px, 80vw"
+            class="product-shot relative z-10 max-h-[27rem] w-auto max-w-full object-contain"
+            loading="eager"
+          />
+          <span class="absolute left-4 top-4 border border-brown/15 bg-ivory/90 px-3 py-1.5 text-[0.58rem] font-bold uppercase tracking-[0.13em] text-brown">
+            {brand?.name}
+          </span>
+        </div>
+
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <a href={`/products/?category=${product.category}`} class="border border-brown/15 bg-parchment px-3 py-1.5 text-[0.6rem] font-bold uppercase tracking-[0.12em] text-brown hover:border-gold">
+              {category?.name}
+            </a>
+            <a href={`/brands/${product.brand}/`} class="border border-brown/15 bg-parchment px-3 py-1.5 text-[0.6rem] font-bold uppercase tracking-[0.12em] text-brown hover:border-gold">
+              {brand?.name}
+            </a>
+          </div>
+
+          <h1 class="display-lg mt-5">{product.name}</h1>
+          <p class="lede mt-4">{product.summary}</p>
+          <p class="mt-4 text-[0.92rem] leading-7 text-muted">{product.description}</p>
+
+          {product.variants.length > 0 && (
+            <div class="mt-7">
+              <h2 class="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-brown">Available flavours</h2>
+              <ul class="mt-3 flex flex-wrap gap-2">
+                {product.variants.map((variant) => (
+                  <li class="border border-brown/15 bg-parchment px-3 py-1.5 text-[0.72rem] text-ink">{variant}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <div class="mt-7">
+            <h2 class="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-brown">Pack formats</h2>
+            <ul class="mt-3 flex flex-wrap gap-2">
+              {product.packSizes.map((size) => (
+                <li class="border border-gold/40 bg-cream px-3 py-1.5 text-[0.72rem] font-semibold text-brown">{size}</li>
+              ))}
+            </ul>
+            {product.formatNote && <p class="mt-2 text-[0.72rem] leading-5 text-muted">{product.formatNote}</p>}
+          </div>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <PrimaryButton href={`/contact/?enquiry=product&product=${encodeURIComponent(product.name)}`}>Enquire about this product</PrimaryButton>
+            <SecondaryButton href={site.catalogue.href} external>Download catalogue</SecondaryButton>
+          </div>
+
+          <div class="mt-7 flex items-start gap-3 border-t border-brown/12 pt-5 text-[0.72rem] leading-5 text-muted">
+            <Icon name="document" size={16} class="mt-0.5 shrink-0 text-gold" />
+            <p>This is a B2B product discovery catalogue. No online purchase, price or stock availability is implied.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad border-b border-brown/10 bg-cream">
+    <div class="container-page">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="eyebrow">Catalogue views</p>
+          <h2 class="mt-3 font-serif text-[2rem] leading-tight text-charcoal sm:text-[2.5rem]">{product.name} pack shots.</h2>
+        </div>
+        <p class="max-w-md text-sm leading-6 text-muted">Images are taken from the supplied Deeplite Foods product catalogue.</p>
+      </div>
+
+      <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        {product.images.map((item, index) => (
+          <figure class="border border-brown/10 bg-parchment p-3" data-reveal data-reveal-delay={String((index % 3) + 1)}>
+            <div class="flex aspect-square items-center justify-center bg-cream p-3">
+              <Image
+                src={item.image}
+                alt={item.alt}
+                widths={[140, 220, 300]}
+                sizes="(min-width: 1024px) 190px, 40vw"
+                class="product-shot max-h-full w-auto max-w-full object-contain"
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="mt-2 text-center text-[0.64rem] font-semibold uppercase tracking-[0.08em] text-muted">{item.label}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad border-b border-brown/10 bg-ivory">
+    <div class="container-page">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="eyebrow">More from the portfolio</p>
+          <h2 class="mt-3 font-serif text-[2rem] leading-tight text-charcoal sm:text-[2.5rem]">Related products.</h2>
+        </div>
+        <a href="/products/" class="link-arrow pb-1">View all products <Icon name="arrow-right" size={14} /></a>
+      </div>
+      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {related.map((item, index) => <ProductCard product={item} index={index} />)}
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+</MainLayout>

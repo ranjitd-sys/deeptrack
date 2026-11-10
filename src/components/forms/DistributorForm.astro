@@ -1,0 +1,120 @@
+---
+import { site } from '../../data/site';
+import { indianStates } from '../../data/company';
+import FormField from './FormField.astro';
+import Icon from '../ui/Icon.astro';
+
+const endpoint = site.forms.distributor;
+const experienceOptions = [
+  { value: 'under-1', label: 'Less than 1 year' },
+  { value: '1-3', label: '1–3 years' },
+  { value: '3-5', label: '3–5 years' },
+  { value: '5-10', label: '5–10 years' },
+  { value: '10-plus', label: '10+ years' },
+];
+const warehouseOptions = [
+  { value: 'under-2000', label: 'Up to 2,000 sq ft' },
+  { value: '2000-5000', label: '2,000–5,000 sq ft' },
+  { value: '5000-10000', label: '5,000–10,000 sq ft' },
+  { value: '10000-plus', label: '10,000+ sq ft' },
+  { value: 'not-currently-available', label: 'Not currently available' },
+];
+const teamOptions = [
+  { value: '1-5', label: '1–5 people' },
+  { value: '6-10', label: '6–10 people' },
+  { value: '11-25', label: '11–25 people' },
+  { value: '25-plus', label: '25+ people' },
+  { value: 'not-applicable', label: 'Not applicable' },
+];
+---
+
+<div class="grid gap-8 lg:grid-cols-[0.65fr_1.35fr] lg:gap-12">
+  <aside class="lg:pt-2">
+    <p class="eyebrow">Application</p>
+    <h2 class="display-md mt-4">Tell us about your business.</h2>
+    <p class="mt-5 text-sm leading-7 text-muted">
+      The more context you share, the easier it is to evaluate territory fit. Applications are reviewed by the Deeplite Foods team.
+    </p>
+
+    <ol class="mt-8 space-y-6 border-t border-brown/12 pt-7">
+      <li class="flex gap-4">
+        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-gold/45 text-[0.62rem] font-bold text-brown">01</span>
+        <div>
+          <p class="text-sm font-semibold text-charcoal">Application review</p>
+          <p class="mt-1 text-[0.78rem] leading-6 text-muted">Your profile is reviewed against the portfolio and market requirements.</p>
+        </div>
+      </li>
+      <li class="flex gap-4">
+        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-gold/45 text-[0.62rem] font-bold text-brown">02</span>
+        <div>
+          <p class="text-sm font-semibold text-charcoal">A conversation</p>
+          <p class="mt-1 text-[0.78rem] leading-6 text-muted">If there is a potential fit, the team will follow up to discuss territory and coverage.</p>
+        </div>
+      </li>
+      <li class="flex gap-4">
+        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-gold/45 text-[0.62rem] font-bold text-brown">03</span>
+        <div>
+          <p class="text-sm font-semibold text-charcoal">Next steps</p>
+          <p class="mt-1 text-[0.78rem] leading-6 text-muted">Commercial and operational details are agreed before appointment.</p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="mt-8 border-l-2 border-gold pl-4 text-[0.78rem] leading-6 text-muted">
+      <p>Prefer email? Write to <a href={`mailto:${site.email}?subject=Distributor%20application`} class="font-semibold text-brown underline decoration-gold/40 underline-offset-4">{site.email}</a>.</p>
+    </div>
+  </aside>
+
+  <form
+    class="surface-card p-6 sm:p-8 lg:p-10"
+    data-business-form
+    data-endpoint={endpoint}
+    data-email={site.email}
+    data-subject="Distributor application — Deeplite Foods"
+    action={endpoint || `mailto:${site.email}?subject=Distributor%20application`}
+    method="post"
+    enctype="text/plain"
+    data-success="Thank you. Your distributor application has been received."
+    novalidate
+  >
+    <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
+    <div class="grid gap-x-5 gap-y-4 sm:grid-cols-2">
+      <FormField label="Full name" name="fullName" required autocomplete="name" placeholder="Your full name" />
+      <FormField label="Company name" name="companyName" required autocomplete="organization" placeholder="Registered or trading name" />
+      <FormField label="City" name="city" required autocomplete="address-level2" placeholder="City" />
+      <FormField label="State" name="state" type="select" required placeholder="Select state" options={indianStates.map((state) => ({ value: state, label: state }))} />
+      <FormField label="Distribution experience" name="experience" type="select" required placeholder="Select experience" options={experienceOptions} />
+      <FormField label="Current brands handled" name="currentBrands" placeholder="Brands or categories you currently distribute" />
+      <FormField label="Warehouse / storage capacity" name="warehouse" type="select" required placeholder="Select capacity" options={warehouseOptions} />
+      <FormField label="Sales team size" name="salesTeam" type="select" required placeholder="Select team size" options={teamOptions} />
+      <FormField label="Phone / WhatsApp" name="phone" type="tel" required autocomplete="tel" placeholder="Include country code if outside India" />
+      <FormField label="Email" name="email" type="email" required autocomplete="email" placeholder="you@company.com" />
+    </div>
+
+    <div class="mt-5">
+      <label class="flex cursor-pointer items-start gap-3 text-[0.78rem] leading-6 text-muted">
+        <input type="checkbox" name="consent" required class="mt-1 h-4 w-4 shrink-0 accent-[#58351f]" data-field />
+        <span>I agree to be contacted by Deeplite Foods about this distributor application.</span>
+      </label>
+      <span class="field-error" data-error-for="consent" aria-live="polite"></span>
+    </div>
+
+    <div class="mt-6 flex flex-col gap-3 border-t border-brown/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
+      <p class="max-w-sm text-[0.68rem] leading-5 text-muted">
+        {endpoint
+          ? 'Your details are submitted securely to the Deeplite Foods enquiry endpoint.'
+          : 'This form opens your email app to send the enquiry. No data is stored on this website.'}
+      </p>
+      <button type="submit" class="btn btn-primary shrink-0">
+        Apply to Become a Distributor
+        <Icon name="arrow-right" size={14} />
+      </button>
+    </div>
+
+    <noscript>
+      <p class="mt-4 border-l-2 border-gold bg-cream px-4 py-3 text-sm leading-6 text-ink">Distributor applications require JavaScript for inline validation. Please email <a class="font-semibold underline" href="mailto:info@devakfoods.com?subject=Distributor%20application">info@devakfoods.com</a> if the form does not work.</p>
+    </noscript>
+    <p class="mt-4 hidden border-l-2 border-gold bg-cream px-4 py-3 text-sm leading-6 text-ink" data-form-status role="status" aria-live="polite"></p>
+  </form>
+</div>

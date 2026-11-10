@@ -1,0 +1,99 @@
+---
+import { Image } from 'astro:assets';
+import wordmark from '../../assets/brand/deeplite-wordmark.png';
+import { primaryNav } from '../../data/navigation';
+import { site } from '../../data/site';
+import Icon from '../ui/Icon.astro';
+import NavDropdown from '../navigation/NavDropdown.astro';
+import MobileNavigation from '../navigation/MobileNavigation.astro';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+const isActive = (href: string) => (href === '/' ? currentPath === '/' : currentPath.startsWith(href));
+---
+
+<div class="border-b border-brown/10 bg-charcoal text-ivory">
+  <div class="container-page flex min-h-9 items-center justify-between gap-4 py-1.5 text-[0.63rem] tracking-[0.12em] uppercase">
+    <p class="hidden items-center gap-2 text-ivory/65 sm:flex">
+      <Icon name="pin" size={12} />
+      Lonikand, Pune · Maharashtra · India
+    </p>
+    <p class="text-ivory/65 sm:hidden">Deeplite Foods · Pune</p>
+    <div class="flex items-center gap-5">
+      <a href="/exports/" class="hidden text-gold-soft transition-colors hover:text-ivory sm:inline">Export with us</a>
+      <a href={site.phoneHref} class="flex items-center gap-2 text-ivory/75 transition-colors hover:text-ivory">
+        <Icon name="phone" size={12} />
+        {site.phone}
+      </a>
+    </div>
+  </div>
+</div>
+
+<header class="sticky top-0 z-40 border-b border-brown/12 bg-ivory" data-site-header>
+  <div class="container-page flex h-[4.6rem] items-center justify-between gap-5">
+    <a href="/" class="shrink-0 py-2" aria-label="Deeplite Foods home">
+      <Image
+        src={wordmark}
+        alt="Deeplite Foods"
+        widths={[240, 360, 520]}
+        sizes="(min-width: 1024px) 230px, 180px"
+        class="brand-logo h-10 w-auto mix-blend-multiply sm:h-11"
+        loading="eager"
+      />
+    </a>
+
+    <nav class="hidden items-center gap-5 nav:flex xl:gap-6" aria-label="Primary navigation">
+      {primaryNav.map((item) =>
+        item.children ? (
+          <NavDropdown item={item} currentPath={currentPath} />
+        ) : (
+          <a
+            href={item.href}
+            class:list={['nav-link', item.highlight && 'nav-highlight']}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ),
+      )}
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a href="/distributor/" class="btn btn-primary hidden min-h-10 px-4 text-[0.63rem] nav:inline-flex">
+        Become a distributor
+        <Icon name="arrow-right" size={13} />
+      </a>
+      <MobileNavigation currentPath={currentPath} logo={wordmark} />
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+
+  const updateHeader = () => {
+    if (!header) return;
+    header.classList.toggle('shadow-[0_12px_30px_rgba(36,34,31,0.08)]', window.scrollY > 12);
+  };
+
+  updateHeader();
+  window.addEventListener('scroll', updateHeader, { passive: true });
+
+  document.querySelectorAll<HTMLDetailsElement>('[data-nav-dropdown]').forEach((details) => {
+    const summary = details.querySelector('summary');
+
+    document.addEventListener('click', (event) => {
+      if (!details.contains(event.target as Node)) details.removeAttribute('open');
+    });
+
+    details.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        details.removeAttribute('open');
+        summary?.focus();
+      }
+    });
+  });
+</script>

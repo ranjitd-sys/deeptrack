@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import type { Brand } from '../../data/brands';
+import Icon from './Icon.astro';
+
+interface Props {
+  brand: Brand;
+  index?: number;
+}
+
+const { brand, index = 0 } = Astro.props;
+---
+
+<article
+  class="group relative flex h-full flex-col overflow-hidden border border-brown/12 bg-parchment transition-all duration-300 hover:-translate-y-1 hover:border-gold/50 hover:shadow-[0_28px_50px_rgba(36,34,31,0.09)]"
+  style={`--brand-accent:${brand.accent};--brand-panel:${brand.panel}`}
+  data-reveal
+  data-reveal-delay={String(index + 1)}
+>
+  <div class="relative flex min-h-[13.5rem] items-center justify-center px-8 py-10" style={`background:${brand.panel}`}>
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-1" style={`background:${brand.accent}`}></div>
+    <Image
+      src={brand.logo}
+      alt={brand.logoAlt}
+      widths={[280, 420, 620]}
+      sizes="(min-width: 1024px) 300px, 70vw"
+      class="brand-logo max-h-40 w-auto max-w-[88%] object-contain transition-transform duration-500 group-hover:scale-[1.035]"
+    />
+  </div>
+
+  <div class="flex flex-1 flex-col p-7 sm:p-8">
+    <p class="font-serif text-xl italic leading-snug" style={`color:${brand.accent}`}>{brand.positioning}</p>
+    <p class="mt-4 flex-1 text-sm leading-7 text-muted">{brand.summary}</p>
+
+    {brand.categories.length > 0 && (
+      <ul class="mt-5 flex flex-wrap gap-2" aria-label={`${brand.name} product categories`}>
+        {brand.categories.map((category) => (
+          <li class="border border-brown/15 px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.1em] text-brown">
+            {category}
+          </li>
+        ))}
+      </ul>
+    )}
+
+    <a href={`/brands/${brand.slug}/`} class="link-arrow mt-7">
+      Explore {brand.name}
+      <Icon name="arrow-right" size={14} />
+    </a>
+  </div>
+</article>

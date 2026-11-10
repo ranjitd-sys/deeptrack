@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  href: string;
+  class?: string;
+  arrow?: boolean;
+  light?: boolean;
+  external?: boolean;
+}
+
+const { href, class: className = '', arrow = true, light = false, external = false } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={['btn', light ? 'btn-ivory' : 'btn-primary', className]}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noreferrer' : undefined}
+>
+  <span><slot /></span>
+  {arrow && <Icon name="arrow-right" size={15} strokeWidth={1.8} />}
+</a>

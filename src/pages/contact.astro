@@ -1,0 +1,154 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import ContactCard from '../components/ui/ContactCard.astro';
+import ContactForm from '../components/forms/ContactForm.astro';
+import Icon from '../components/ui/Icon.astro';
+import { site } from '../data/site';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Contact', href: '/contact/' },
+];
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: 'Contact Deeplite Foods',
+  description: 'Company contact details and business enquiry routes for Deeplite Foods.',
+  mainEntity: { '@id': `${Astro.site?.origin ?? 'https://www.devakfoods.com'}/#organization` },
+};
+---
+
+<MainLayout
+  title="Contact Deeplite Foods | Pune, India"
+  description="Contact Deeplite Foods for general, distributor, export or corporate and bulk enquiries. Find the company address, phone and email."
+  breadcrumbs={breadcrumbs}
+  structuredData={structuredData}
+>
+  <PageHero
+    eyebrow="Contact"
+    title="Let’s talk."
+    description="Whether you are exploring distribution, exports, a bulk requirement or a product query, choose the route that fits and reach the right conversation."
+    breadcrumbs={breadcrumbs}
+  />
+
+  <section class="section-pad-sm border-b border-brown/10 bg-ivory">
+    <div class="container-page">
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ContactCard
+          icon="mail"
+          title="General enquiries"
+          description="Company information, product questions and general business correspondence."
+          emailSubject="General enquiry — Deeplite Foods"
+          emailAddress={site.email}
+        />
+        <ContactCard
+          icon="truck"
+          title="Distributor enquiries"
+          description="Domestic distribution, territory discussions and channel partnerships."
+          emailSubject="Distributor enquiry — Deeplite Foods"
+          emailAddress={site.email}
+        />
+        <ContactCard
+          icon="globe"
+          title="Export enquiries"
+          description="International importers, distributors, retail and foodservice partnerships."
+          emailSubject="Export enquiry — Deeplite Foods"
+          emailAddress={site.email}
+        />
+        <ContactCard
+          icon="users"
+          title="Corporate / bulk"
+          description="Institutional supply, bulk formats and private-label conversations."
+          emailSubject="Corporate / bulk enquiry — Deeplite Foods"
+          emailAddress={site.email}
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad border-b border-brown/10 bg-cream">
+    <div class="container-page grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+      <div>
+        <p class="eyebrow">Company details</p>
+        <h2 class="display-md mt-4">Deeplite Foods Pvt. Ltd.</h2>
+        <p class="mt-4 text-sm leading-7 text-muted">A Pune-based Indian food company with a multi-category portfolio and a partnership-led approach to domestic and international growth.</p>
+
+        <div class="mt-8 divide-y divide-brown/10 border-y border-brown/10">
+          <div class="flex gap-4 py-4">
+            <Icon name="pin" size={17} class="mt-0.5 shrink-0 text-gold" />
+            <div>
+              <p class="text-[0.6rem] font-bold uppercase tracking-[0.16em] text-brown">Registered / manufacturing address</p>
+              <p class="mt-1.5 text-sm leading-6 text-ink">
+                {site.address.line1}<br />
+                {site.address.line2}<br />
+                {site.address.line3}
+              </p>
+              <a href={site.mapUrl} target="_blank" rel="noreferrer" class="link-arrow mt-2">
+                Open in Google Maps
+                <Icon name="arrow-up-right" size={12} />
+              </a>
+            </div>
+          </div>
+          <div class="flex gap-4 py-4">
+            <Icon name="phone" size={17} class="mt-0.5 shrink-0 text-gold" />
+            <div>
+              <p class="text-[0.6rem] font-bold uppercase tracking-[0.16em] text-brown">Phone</p>
+              <a href={site.phoneHref} class="mt-1.5 block text-sm text-ink hover:text-brown">{site.phone}</a>
+            </div>
+          </div>
+          <div class="flex gap-4 py-4">
+            <Icon name="mail" size={17} class="mt-0.5 shrink-0 text-gold" />
+            <div>
+              <p class="text-[0.6rem] font-bold uppercase tracking-[0.16em] text-brown">Email</p>
+              <a href={`mailto:${site.email}`} class="mt-1.5 block text-sm text-ink hover:text-brown">{site.email}</a>
+            </div>
+          </div>
+          <div class="flex gap-4 py-4">
+            <Icon name="globe" size={17} class="mt-0.5 shrink-0 text-gold" />
+            <div>
+              <p class="text-[0.6rem] font-bold uppercase tracking-[0.16em] text-brown">Website</p>
+              <p class="mt-1.5 text-sm text-ink">{site.website}</p>
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+
+      <div>
+        <div class="mb-6">
+          <p class="eyebrow">Send an enquiry</p>
+          <h2 class="mt-3 font-serif text-[2rem] leading-tight text-charcoal">How can we help?</h2>
+          <p class="mt-2 text-sm leading-6 text-muted">
+            Use this form for general, distributor, export, corporate or product enquiries. Your message will be directed using the enquiry type you choose.
+          </p>
+        </div>
+        <ContactForm />
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const enquiry = params.get('enquiry');
+  const product = params.get('product');
+
+  const form = document.querySelector<HTMLFormElement>('#enquiry');
+  if (form) {
+    const type = form.querySelector<HTMLSelectElement>('select[name="enquiryType"]');
+    const message = form.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
+
+    if (type && enquiry) {
+      const values = ['general', 'distributor', 'export', 'corporate', 'product'];
+      if (values.includes(enquiry)) type.value = enquiry;
+    }
+
+    if (product && message && !message.value) {
+      message.value = `I would like more information about ${product}.`;
+      if (type) type.value = 'product';
+    }
+  }
+</script>

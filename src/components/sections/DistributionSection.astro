@@ -1,0 +1,61 @@
+---
+import Icon from '../ui/Icon.astro';
+import PrimaryButton from '../ui/PrimaryButton.astro';
+---
+
+<section class="section-pad border-b border-brown/10 bg-ivory">
+  <div class="container-page grid items-center gap-12 lg:grid-cols-[1fr_0.95fr] lg:gap-20">
+    <div>
+      <p class="eyebrow">Domestic distribution</p>
+      <h2 class="display-lg mt-4">A domestic network, built partnership by partnership.</h2>
+      <p class="lede mt-5 max-w-xl">
+        Deeplite Foods is inviting distributors and channel partners across India to build the next phase of domestic distribution. Territory, channel coverage and portfolio fit are discussed individually.
+      </p>
+      <p class="mt-4 max-w-xl text-sm leading-7 text-muted">
+        Our manufacturing base is in Lonikand, Pune. The approach is deliberately partnership-led: the right range, the right territory and a shared standard of quality.
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <PrimaryButton href="/distributor/">Become a Distributor</PrimaryButton>
+        <a href="/contact/?enquiry=distributor" class="btn btn-secondary">Talk to our team</a>
+      </div>
+    </div>
+
+    <div class="relative mx-auto aspect-square w-full max-w-[31rem]" data-reveal>
+      <div class="absolute inset-0 rounded-full border border-brown/12"></div>
+      <div class="absolute inset-[12%] rounded-full border border-gold/30"></div>
+      <div class="absolute inset-[27%] rounded-full border border-brown/12"></div>
+      <div class="absolute inset-[42%] rounded-full border border-gold/40 bg-cream"></div>
+
+      <svg class="absolute inset-0 h-full w-full" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+        <line x1="200" y1="200" x2="200" y2="55" stroke="#b58a45" stroke-opacity=".45" stroke-dasharray="3 5" />
+        <line x1="200" y1="200" x2="330" y2="125" stroke="#b58a45" stroke-opacity=".45" stroke-dasharray="3 5" />
+        <line x1="200" y1="200" x2="330" y2="285" stroke="#b58a45" stroke-opacity=".45" stroke-dasharray="3 5" />
+        <line x1="200" y1="200" x2="200" y2="345" stroke="#b58a45" stroke-opacity=".45" stroke-dasharray="3 5" />
+        <line x1="200" y1="200" x2="70" y2="285" stroke="#b58a45" stroke-opacity=".45" stroke-dasharray="3 5" />
+        <line x1="200" y1="200" x2="70" y2="125" stroke="#b58a45" stroke-opacity=".45" stroke-dasharray="3 5" />
+        <circle cx="200" cy="55" r="5" fill="#b58a45" />
+        <circle cx="330" cy="125" r="5" fill="#b58a45" />
+        <circle cx="330" cy="285" r="5" fill="#b58a45" />
+        <circle cx="200" cy="345" r="5" fill="#b58a45" />
+        <circle cx="70" cy="285" r="5" fill="#b58a45" />
+        <circle cx="70" cy="125" r="5" fill="#b58a45" />
+      </svg>
+
+      <div class="absolute left-1/2 top-1/2 w-[8.5rem] -translate-x-1/2 -translate-y-1/2 text-center">
+        <span class="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-charcoal text-ivory">
+          <Icon name="pin" size={15} />
+        </span>
+        <p class="mt-2 font-serif text-lg leading-none text-charcoal">Pune</p>
+        <p class="mt-1 text-[0.52rem] font-semibold uppercase tracking-[0.14em] text-muted">Manufacturing base</p>
+      </div>
+
+      <div class="absolute left-1/2 top-5 -translate-x-1/2 border border-brown/15 bg-parchment px-3 py-1.5 text-[0.56rem] font-bold uppercase tracking-[0.12em] text-brown">Channel partners</div>
+      <div class="absolute right-0 top-[22%] border border-brown/15 bg-parchment px-3 py-1.5 text-[0.56rem] font-bold uppercase tracking-[0.12em] text-brown">Modern trade</div>
+      <div class="absolute bottom-[12%] right-2 border border-brown/15 bg-parchment px-3 py-1.5 text-[0.56rem] font-bold uppercase tracking-[0.12em] text-brown">General trade</div>
+      <div class="absolute bottom-2 left-1/2 -translate-x-1/2 border border-brown/15 bg-parchment px-3 py-1.5 text-[0.56rem] font-bold uppercase tracking-[0.12em] text-brown">Institutional</div>
+      <div class="absolute bottom-[12%] left-1 border border-brown/15 bg-parchment px-3 py-1.5 text-[0.56rem] font-bold uppercase tracking-[0.12em] text-brown">Foodservice</div>
+      <div class="absolute left-0 top-[22%] border border-brown/15 bg-parchment px-3 py-1.5 text-[0.56rem] font-bold uppercase tracking-[0.12em] text-brown">Wholesalers</div>
+    </div>
+  </div>
+</section>

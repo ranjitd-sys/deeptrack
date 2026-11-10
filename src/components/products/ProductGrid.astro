@@ -1,0 +1,20 @@
+---
+import type { Product } from '../../data/products';
+import ProductCard from './ProductCard.astro';
+
+interface Props {
+  products: Product[];
+  class?: string;
+}
+
+const { products, class: className = '' } = Astro.props;
+---
+
+<div class:list={['grid gap-5 sm:grid-cols-2 lg:grid-cols-3', className]} data-product-grid>
+  {products.map((product, index) => <ProductCard product={product} index={index} />)}
+</div>
+
+<div class="hidden border border-brown/15 bg-cream px-6 py-10 text-center" data-empty-state>
+  <p class="font-serif text-2xl text-charcoal">No products match this selection.</p>
+  <p class="mt-2 text-sm text-muted">Try another category, brand or search term.</p>
+</div>

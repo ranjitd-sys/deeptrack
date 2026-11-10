@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import khakhra from '../../assets/products/khakhra-masala-munch.png';
+import soan from '../../assets/products/soan-papdi-plain.png';
+import rasogulla from '../../assets/products/rasogulla-1l.png';
+import oil from '../../assets/products/puja-oil-900ml.png';
+import { partnerTypes } from '../../data/company';
+import Icon from '../ui/Icon.astro';
+import PrimaryButton from '../ui/PrimaryButton.astro';
+---
+
+<section class="relative overflow-hidden bg-charcoal text-ivory">
+  <div class="pointer-events-none absolute -left-40 top-0 h-[36rem] w-[36rem] rounded-full border border-gold/15" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -right-24 bottom-[-14rem] h-[34rem] w-[34rem] rounded-full border border-gold/20" aria-hidden="true"></div>
+
+  <div class="container-page relative grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 lg:py-24">
+    <div>
+      <p class="eyebrow eyebrow-light">Export opportunities</p>
+      <h2 class="display-lg mt-4 max-w-xl text-ivory">Indian Foods.<br /><span class="text-gold-soft">Global Markets.</span></h2>
+      <p class="lede mt-5 max-w-xl text-white/62">
+        Deeplite Foods is opening conversations with international importers, distributors and retail partners looking for a long-term Indian food supply relationship.
+      </p>
+      <p class="mt-4 max-w-xl text-sm leading-7 text-white/45">
+        Product selection, pack formats, labelling requirements, volumes and supply planning can be discussed directly with our team. Requirements are confirmed market by market.
+      </p>
+
+      <ul class="mt-8 grid max-w-xl grid-cols-1 gap-2 sm:grid-cols-2">
+        {partnerTypes.map((type) => (
+          <li class="flex items-center gap-2.5 border border-white/10 px-3.5 py-2.5 text-[0.7rem] font-semibold uppercase tracking-[0.08em] text-white/65">
+            <span class="h-1 w-1 shrink-0 rounded-full bg-gold-soft"></span>
+            {type}
+          </li>
+        ))}
+      </ul>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <PrimaryButton href="/exports/" light>Export With Us</PrimaryButton>
+        <a href="/products/" class="btn btn-light">View the portfolio</a>
+      </div>
+    </div>
+
+    <div class="relative mx-auto h-[25rem] w-full max-w-[30rem] sm:h-[32rem]" data-reveal aria-hidden="true">
+      <div class="absolute inset-[6%] rounded-full border border-gold/20"></div>
+      <div class="absolute inset-[18%] rounded-full border border-white/10"></div>
+      <div class="absolute inset-x-[10%] bottom-4 top-12 bg-[radial-gradient(circle_at_50%_65%,rgba(181,138,69,0.18),transparent_60%)]"></div>
+
+      <Image src={soan} alt="" widths={[180, 260]} sizes="200px" class="product-shot absolute left-[18%] top-[6%] w-[32%] max-w-[11rem] -rotate-6" />
+      <Image src={khakhra} alt="" widths={[160, 250]} sizes="190px" class="product-shot absolute right-[8%] top-[18%] w-[30%] max-w-[10rem] rotate-6" />
+      <Image src={rasogulla} alt="" widths={[160, 240]} sizes="180px" class="product-shot absolute bottom-[12%] left-[10%] w-[28%] max-w-[9rem] rotate-3" />
+      <Image src={oil} alt="" widths={[90, 130]} sizes="100px" class="product-shot absolute bottom-[8%] right-[18%] w-[16%] max-w-[5.5rem] -rotate-3" />
+
+      <div class="absolute bottom-0 left-1/2 -translate-x-1/2 border border-white/12 bg-charcoal/80 px-4 py-2 text-[0.55rem] font-bold uppercase tracking-[0.18em] text-gold-soft backdrop-blur">
+        Consumer & bulk formats
+      </div>
+      <span class="absolute right-2 top-2 flex h-11 w-11 items-center justify-center rounded-full border border-gold/30 text-gold-soft">
+        <Icon name="globe" size={19} />
+      </span>
+    </div>
+  </div>
+</section>

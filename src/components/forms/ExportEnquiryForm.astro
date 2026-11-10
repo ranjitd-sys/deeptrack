@@ -1,0 +1,106 @@
+---
+import { site } from '../../data/site';
+import { categories } from '../../data/categories';
+import FormField from './FormField.astro';
+import Icon from '../ui/Icon.astro';
+
+const endpoint = site.forms.exports;
+const businessTypes = [
+  { value: 'importer', label: 'Importer' },
+  { value: 'distributor', label: 'Food distributor' },
+  { value: 'wholesaler', label: 'Wholesaler' },
+  { value: 'retail-chain', label: 'Retail chain' },
+  { value: 'indian-grocery', label: 'Indian grocery network' },
+  { value: 'foodservice', label: 'Foodservice partner' },
+  { value: 'other', label: 'Other' },
+];
+---
+
+<div class="grid gap-8 lg:grid-cols-[0.65fr_1.35fr] lg:gap-12">
+  <aside class="lg:pt-2">
+    <p class="eyebrow">Export enquiry</p>
+    <h2 class="display-md mt-4">Start with your market.</h2>
+    <p class="mt-5 text-sm leading-7 text-muted">
+      Share your market, business model and the categories you are interested in. The team will review the fit and follow up where there is a potential partnership.
+    </p>
+
+    <div class="mt-8 border-t border-brown/12 pt-7">
+      <p class="text-[0.6rem] font-bold uppercase tracking-[0.17em] text-brown">Useful to include</p>
+      <ul class="mt-4 space-y-3 text-[0.82rem] leading-6 text-muted">
+        <li class="flex gap-2.5"><Icon name="check" size={13} class="mt-1 shrink-0 text-gold" /> Target market and sales channel</li>
+        <li class="flex gap-2.5"><Icon name="check" size={13} class="mt-1 shrink-0 text-gold" /> Product categories of interest</li>
+        <li class="flex gap-2.5"><Icon name="check" size={13} class="mt-1 shrink-0 text-gold" /> Indicative volume and pack preferences</li>
+        <li class="flex gap-2.5"><Icon name="check" size={13} class="mt-1 shrink-0 text-gold" /> Any labelling or market requirements</li>
+      </ul>
+    </div>
+
+    <div class="mt-8 border-l-2 border-gold pl-4 text-[0.78rem] leading-6 text-muted">
+      <p>Prefer email? Write to <a href={`mailto:${site.email}?subject=Export%20enquiry`} class="font-semibold text-brown underline decoration-gold/40 underline-offset-4">{site.email}</a>.</p>
+    </div>
+  </aside>
+
+  <form
+    class="surface-card p-6 sm:p-8 lg:p-10"
+    data-business-form
+    data-endpoint={endpoint}
+    data-email={site.email}
+    data-subject="Export enquiry — Deeplite Foods"
+    action={endpoint || `mailto:${site.email}?subject=Export%20enquiry`}
+    method="post"
+    enctype="text/plain"
+    data-success="Thank you. Your export enquiry has been received."
+    novalidate
+  >
+    <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
+    <div class="grid gap-x-5 gap-y-4 sm:grid-cols-2">
+      <FormField label="Country / market" name="country" required autocomplete="country-name" placeholder="Country or market" />
+      <FormField label="Company name" name="companyName" required autocomplete="organization" placeholder="Company name" />
+      <FormField label="Type of business" name="businessType" type="select" required placeholder="Select business type" options={businessTypes} />
+      <FormField label="Estimated import volume" name="volume" placeholder="Trial order, container, monthly programme…" />
+      <FormField label="Phone / WhatsApp" name="phone" type="tel" required autocomplete="tel" placeholder="Include country code" />
+      <FormField label="Email" name="email" type="email" required autocomplete="email" placeholder="you@company.com" />
+    </div>
+
+    <div class="mt-5">
+      <FormField label="Existing distribution network" name="network" type="textarea" placeholder="Markets, channels, retail or foodservice reach" rows={3} />
+    </div>
+
+    <fieldset class="mt-5">
+      <legend class="field-label">Product categories of interest</legend>
+      <div class="grid gap-2 sm:grid-cols-2">
+        {categories.map((category) => (
+          <label class="flex cursor-pointer items-center gap-2.5 border border-brown/12 bg-ivory px-3 py-2.5 text-[0.78rem] text-ink">
+            <input type="checkbox" name="categories" value={category.name} class="h-4 w-4 accent-[#58351f]" />
+            {category.name}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <div class="mt-5">
+      <label class="flex cursor-pointer items-start gap-3 text-[0.78rem] leading-6 text-muted">
+        <input type="checkbox" name="consent" required class="mt-1 h-4 w-4 shrink-0 accent-[#58351f]" data-field />
+        <span>I agree to be contacted by Deeplite Foods about this export enquiry.</span>
+      </label>
+      <span class="field-error" data-error-for="consent" aria-live="polite"></span>
+    </div>
+
+    <div class="mt-6 flex flex-col gap-3 border-t border-brown/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
+      <p class="max-w-sm text-[0.68rem] leading-5 text-muted">
+        {endpoint
+          ? 'Your details are submitted securely to the Deeplite Foods enquiry endpoint.'
+          : 'This form opens your email app to send the enquiry. No data is stored on this website.'}
+      </p>
+      <button type="submit" class="btn btn-primary shrink-0">
+        Become an Export Partner
+        <Icon name="arrow-right" size={14} />
+      </button>
+    </div>
+
+    <noscript>
+      <p class="mt-4 border-l-2 border-gold bg-cream px-4 py-3 text-sm leading-6 text-ink">Export enquiries require JavaScript for inline validation. Please email <a class="font-semibold underline" href="mailto:info@devakfoods.com?subject=Export%20enquiry">info@devakfoods.com</a> if the form does not work.</p>
+    </noscript>
+    <p class="mt-4 hidden border-l-2 border-gold bg-cream px-4 py-3 text-sm leading-6 text-ink" data-form-status role="status" aria-live="polite"></p>
+  </form>
+</div>

@@ -1,0 +1,157 @@
+---
+import { Image } from 'astro:assets';
+import MainLayout from '../../layouts/MainLayout.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import CTASection from '../../components/ui/CTASection.astro';
+import BrandCard from '../../components/ui/BrandCard.astro';
+import ProductGrid from '../../components/products/ProductGrid.astro';
+import PrimaryButton from '../../components/ui/PrimaryButton.astro';
+import SecondaryButton from '../../components/ui/SecondaryButton.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { brands, deepliteFullLogo } from '../../data/brands';
+import { getProductsByBrand } from '../../data/products';
+
+export function getStaticPaths() {
+  return brands.map((brand) => ({ params: { slug: brand.slug }, props: { brand } }));
+}
+
+const { brand } = Astro.props;
+const products = getProductsByBrand(brand.slug);
+const relatedBrands = brands.filter((item) => item.slug !== brand.slug);
+const logo = brand.slug === 'deeplite' ? deepliteFullLogo : brand.logo;
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Our Brands', href: '/brands/' },
+  { label: brand.name, href: `/brands/${brand.slug}/` },
+];
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Brand',
+  name: brand.name,
+  description: brand.positioning,
+  slogan: brand.tagline,
+  url: new URL(`/brands/${brand.slug}/`, Astro.site ?? new URL('https://www.devakfoods.com')).href,
+  logo: new URL('/images/deeplite-logo.png', Astro.site ?? new URL('https://www.devakfoods.com')).href,
+  parentOrganization: { '@id': `${Astro.site?.origin ?? 'https://www.devakfoods.com'}/#organization` },
+};
+
+const title = `${brand.name} | ${brand.positioning} | Deeplite Foods`;
+const description = `${brand.name} — ${brand.positioning} ${brand.summary}`.slice(0, 158);
+---
+
+<MainLayout title={title} description={description} breadcrumbs={breadcrumbs} structuredData={structuredData}>
+  <section class="relative overflow-hidden border-b border-brown/10 bg-ivory">
+    <div class="container-page grid items-center gap-12 py-12 sm:py-16 lg:grid-cols-[1fr_0.8fr] lg:py-20">
+      <div>
+        <nav aria-label="Breadcrumb" class="text-[0.66rem] font-semibold uppercase tracking-[0.13em] text-muted">
+          <ol class="flex flex-wrap items-center gap-2">
+            {breadcrumbs.map((crumb, index) => (
+              <li class="flex items-center gap-2">
+                {index > 0 && <span aria-hidden="true" class="text-gold">/</span>}
+                {index === breadcrumbs.length - 1 ? <span class="text-brown" aria-current="page">{crumb.label}</span> : <a href={crumb.href} class="hover:text-gold">{crumb.label}</a>}
+              </li>
+            ))}
+          </ol>
+        </nav>
+
+        <p class="eyebrow mt-8">Our brands</p>
+        <h1 class="display-lg mt-4">{brand.name}</h1>
+        <p class="mt-4 font-serif text-[1.5rem] italic leading-snug" style={`color:${brand.accent}`}>{brand.positioning}</p>
+        <p class="lede mt-5 max-w-xl">{brand.summary}</p>
+
+        {brand.tagline && <p class="mt-4 text-[0.7rem] font-bold uppercase tracking-[0.16em] text-gold">{brand.tagline}</p>}
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <PrimaryButton href="/products/">Explore products</PrimaryButton>
+          {!brand.hasCatalogueRange ? (
+            <SecondaryButton href="/contact/?enquiry=product">Enquire about the range</SecondaryButton>
+          ) : (
+            <SecondaryButton href="/contact/?enquiry=product">Product enquiry</SecondaryButton>
+          )}
+        </div>
+      </div>
+
+      <div class="relative flex min-h-[19rem] items-center justify-center overflow-hidden p-8 sm:min-h-[25rem] sm:p-12" style={`background:${brand.panel}`} data-reveal>
+        <div class="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full border" style={`border-color:${brand.accent}33`} aria-hidden="true"></div>
+        <div class="pointer-events-none absolute -bottom-20 -left-20 h-64 w-64 rounded-full border" style={`border-color:${brand.accent}22`} aria-hidden="true"></div>
+        <Image
+          src={logo}
+          alt={brand.logoAlt}
+          widths={[320, 520, 760]}
+          sizes="(min-width: 1024px) 420px, 70vw"
+          class="brand-logo relative z-10 max-h-52 w-auto max-w-full object-contain sm:max-h-64"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad border-b border-brown/10 bg-cream">
+    <div class="container-page grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
+      <div>
+        <p class="eyebrow">Brand story</p>
+        <h2 class="display-md mt-4">What {brand.name} stands for.</h2>
+        <div class="mt-6 flex flex-wrap gap-2">
+          {brand.categories.map((category) => (
+            <span class="border border-brown/15 bg-ivory px-3 py-1.5 text-[0.6rem] font-bold uppercase tracking-[0.12em] text-brown">{category}</span>
+          ))}
+        </div>
+      </div>
+      <div class="space-y-5 text-[0.96rem] leading-7 text-muted">
+        {brand.story.map((paragraph) => <p>{paragraph}</p>)}
+        <div class="border-l-2 border-gold pl-5">
+          <p class="font-serif text-[1.25rem] italic leading-snug text-brown">{brand.positioning}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad border-b border-brown/10 bg-ivory">
+    <div class="container-page">
+      {products.length > 0 ? (
+        <>
+          <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+            <SectionHeading
+              eyebrow="The range"
+              title={`${brand.name} products.`}
+              description="Pack shots, variants and pack formats from the current catalogue."
+            />
+            <a href="/products/" class="link-arrow shrink-0 pb-1">View all products <Icon name="arrow-right" size={14} /></a>
+          </div>
+          <div class="mt-10">
+            <ProductGrid products={products} />
+          </div>
+        </>
+      ) : (
+        <div class="grid gap-8 border border-brown/12 bg-parchment p-7 sm:p-10 lg:grid-cols-[1fr_0.55fr] lg:items-center">
+          <div>
+            <p class="eyebrow">Range enquiries</p>
+            <h2 class="display-md mt-4">Devak range information is available on request.</h2>
+            <p class="mt-4 max-w-2xl text-sm leading-7 text-muted">
+              Devak represents the group’s premium foods positioning. Product range and partnership details are handled directly with the Deeplite Foods team. Contact us to discuss the current position and future plans.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <PrimaryButton href="/contact/?enquiry=product">Contact our team</PrimaryButton>
+              <SecondaryButton href="/distributor/">Distribution enquiry</SecondaryButton>
+            </div>
+          </div>
+          <div class="flex items-center justify-center border border-brown/10 bg-ivory p-8">
+            <Image src={brand.logo} alt={brand.logoAlt} widths={[240, 380]} sizes="240px" class="brand-logo max-h-28 w-auto" />
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section-pad border-b border-brown/10 bg-cream">
+    <div class="container-page">
+      <SectionHeading eyebrow="The brand family" title="Explore the rest of the portfolio." />
+      <div class="mt-8 grid gap-5 md:grid-cols-2">
+        {relatedBrands.map((item, index) => <BrandCard brand={item} index={index} />)}
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+</MainLayout>

@@ -1,0 +1,85 @@
+---
+interface Option {
+  value: string;
+  label: string;
+}
+
+interface Props {
+  label: string;
+  name: string;
+  type?: 'text' | 'email' | 'tel' | 'select' | 'textarea';
+  required?: boolean;
+  autocomplete?: string;
+  placeholder?: string;
+  options?: Option[];
+  rows?: number;
+  help?: string;
+  class?: string;
+}
+
+const {
+  label,
+  name,
+  type = 'text',
+  required = false,
+  autocomplete,
+  placeholder,
+  options = [],
+  rows = 4,
+  help,
+  class: className = '',
+} = Astro.props;
+
+const inputId = `field-${name}`;
+const helpId = help ? `${inputId}-help` : undefined;
+const errorId = `${inputId}-error`;
+const describedBy = [helpId, errorId].filter(Boolean).join(' ');
+---
+
+<div class={className}>
+  <label for={inputId} class="field-label">
+    {label}
+    {required && <span class="ml-1 text-gold" aria-hidden="true">*</span>}
+  </label>
+
+  {type === 'select' ? (
+    <select
+      id={inputId}
+      name={name}
+      class="field-input appearance-none bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTgzNTFmIiBzdHJva2Utd2lkdGg9IjEuNSI+PHBhdGggZD0ibTQgNiA0IDQgNC00Ii8+PC9zdmc+')] bg-[length:16px] bg-[right_0.9rem_center] bg-no-repeat pr-10"
+      required={required}
+      aria-describedby={describedBy}
+      data-field
+    >
+      <option value="">{placeholder ?? `Select ${label.toLowerCase()}`}</option>
+      {options.map((option) => <option value={option.value}>{option.label}</option>)}
+    </select>
+  ) : type === 'textarea' ? (
+    <textarea
+      id={inputId}
+      name={name}
+      rows={rows}
+      class="field-input resize-y"
+      required={required}
+      placeholder={placeholder}
+      aria-describedby={describedBy}
+      data-field
+    ></textarea>
+  ) : (
+    <input
+      id={inputId}
+      name={name}
+      type={type}
+      class="field-input"
+      required={required}
+      autocomplete={autocomplete}
+      placeholder={placeholder}
+      inputmode={type === 'tel' ? 'tel' : undefined}
+      aria-describedby={describedBy}
+      data-field
+    />
+  )}
+
+  {help && <p id={helpId} class="mt-1.5 text-[0.72rem] leading-5 text-muted">{help}</p>}
+  <span id={errorId} class="field-error" data-error-for={name} aria-live="polite"></span>
+</div>

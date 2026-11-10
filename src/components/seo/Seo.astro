@@ -1,0 +1,119 @@
+---
+import { site } from '../../data/site';
+
+interface Breadcrumb {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  imageAlt?: string;
+  noindex?: boolean;
+  breadcrumbs?: Breadcrumb[];
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  image = '/images/og/deeplite-foods-og.jpg',
+  imageAlt = 'Deeplite Foods — authentic Indian food products',
+  noindex = false,
+  breadcrumbs = [],
+  structuredData = [],
+} = Astro.props;
+
+const base = Astro.site ?? new URL('https://www.devakfoods.com');
+const canonical = new URL(Astro.url.pathname, base).href;
+const imageUrl = new URL(image, base).href;
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${base.origin}/#organization`,
+  name: site.name,
+  legalName: site.legalName,
+  url: base.origin,
+  logo: new URL('/images/deeplite-logo.png', base).href,
+  description: site.shortDescription,
+  telephone: site.phone,
+  email: site.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: `${site.address.line1}, ${site.address.line2}`,
+    addressLocality: site.address.locality,
+    addressRegion: site.address.region,
+    postalCode: site.address.postalCode,
+    addressCountry: site.address.country,
+  },
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      telephone: site.phone,
+      email: site.email,
+      contactType: 'sales',
+      areaServed: 'IN',
+      availableLanguage: ['English', 'Hindi', 'Marathi'],
+    },
+  ],
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${base.origin}/#website`,
+  url: base.origin,
+  name: site.name,
+  publisher: { '@id': `${base.origin}/#organization` },
+  inLanguage: 'en-IN',
+};
+
+const breadcrumbSchema =
+  breadcrumbs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((item, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: item.label,
+          item: new URL(item.href, base).href,
+        })),
+      }
+    : null;
+
+const extraSchemas = Array.isArray(structuredData) ? structuredData : [structuredData];
+const schemas = [organizationSchema, websiteSchema, breadcrumbSchema, ...extraSchemas].filter(Boolean);
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex,nofollow" />}
+{!noindex && <meta name="robots" content="index,follow" />}
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content="en_IN" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={imageAlt} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+<meta name="twitter:image:alt" content={imageAlt} />
+
+<meta name="theme-color" content="#faf8f2" />
+
+{schemas.map((schema) => (
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+))}

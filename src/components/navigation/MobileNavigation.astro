@@ -1,0 +1,114 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { primaryNav } from '../../data/navigation';
+import { site } from '../../data/site';
+import Icon from '../ui/Icon.astro';
+import NavDropdown from './NavDropdown.astro';
+
+interface Props {
+  currentPath: string;
+  logo: ImageMetadata;
+}
+
+const { currentPath, logo } = Astro.props;
+const isActive = (href: string) => (href === '/' ? currentPath === '/' : currentPath.startsWith(href));
+---
+
+<button
+  type="button"
+  class="nav:hidden -mr-2 inline-flex h-11 w-11 items-center justify-center border border-brown/20 text-charcoal transition-colors hover:border-brown"
+  data-open-nav
+  aria-label="Open navigation"
+  aria-controls="mobile-navigation"
+  aria-expanded="false"
+>
+  <Icon name="menu" size={22} />
+</button>
+
+<dialog
+  id="mobile-navigation"
+  class="m-0 ml-auto h-dvh max-h-none w-[min(92vw,27rem)] max-w-none overflow-y-auto border-0 bg-ivory p-0 text-ink shadow-2xl"
+  aria-label="Site navigation"
+>
+  <div class="flex min-h-full flex-col px-6 pb-8 pt-5">
+    <div class="flex items-center justify-between border-b border-brown/12 pb-5">
+      <a href="/" aria-label="Deeplite Foods home">
+        <Image src={logo} alt="Deeplite Foods" widths={[180, 320]} sizes="180px" class="brand-logo h-10 w-auto mix-blend-multiply" />
+      </a>
+      <button
+        type="button"
+        class="inline-flex h-10 w-10 items-center justify-center border border-brown/20 text-charcoal"
+        data-close-nav
+        aria-label="Close navigation"
+      >
+        <Icon name="close" size={21} />
+      </button>
+    </div>
+
+    <nav class="mt-2 flex-1" aria-label="Mobile primary navigation">
+      {primaryNav.map((item) =>
+        item.children ? (
+          <NavDropdown item={item} currentPath={currentPath} mobile />
+        ) : (
+          <a
+            href={item.href}
+            class:list={[
+              'flex items-center justify-between border-b border-brown/10 py-3.5 text-[0.82rem] font-semibold uppercase tracking-[0.12em] transition-colors',
+              isActive(item.href) ? 'text-brown' : 'text-charcoal hover:text-brown',
+            ]}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+          >
+            {item.label}
+            {(item.label === 'Distributor' || item.label === 'Exports') && (
+              <span class="rounded-full bg-gold/15 px-2.5 py-1 text-[0.58rem] tracking-[0.16em] text-brown">Business</span>
+            )}
+          </a>
+        ),
+      )}
+    </nav>
+
+    <div class="mt-7 space-y-3">
+      <a href="/distributor/" class="btn btn-primary w-full">Become a distributor <Icon name="arrow-right" size={15} /></a>
+      <a href="/exports/" class="btn btn-secondary w-full">Export with us <Icon name="arrow-right" size={15} /></a>
+    </div>
+
+    <div class="mt-8 border-t border-brown/12 pt-5 text-sm leading-relaxed text-muted">
+      <a href={site.phoneHref} class="flex items-center gap-2.5 py-1 hover:text-brown"><Icon name="phone" size={15} /> {site.phone}</a>
+      <a href={`mailto:${site.email}`} class="flex items-center gap-2.5 py-1 hover:text-brown"><Icon name="mail" size={15} /> {site.email}</a>
+      <p class="mt-2 flex items-start gap-2.5"><Icon name="pin" size={15} class="mt-1 shrink-0" /> Lonikand, Pune, Maharashtra</p>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('mobile-navigation') as HTMLDialogElement | null;
+  const openButton = document.querySelector<HTMLButtonElement>('[data-open-nav]');
+  const closeButton = document.querySelector<HTMLButtonElement>('[data-close-nav]');
+
+  const setExpanded = (expanded: boolean) => {
+    openButton?.setAttribute('aria-expanded', String(expanded));
+  };
+
+  openButton?.addEventListener('click', () => {
+    if (!dialog) return;
+    dialog.showModal();
+    setExpanded(true);
+    closeButton?.focus();
+  });
+
+  dialog?.addEventListener('close', () => {
+    setExpanded(false);
+    openButton?.focus();
+  });
+
+  closeButton?.addEventListener('click', () => dialog?.close());
+
+  dialog?.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  dialog?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => dialog.close());
+  });
+</script>

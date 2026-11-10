@@ -1,0 +1,47 @@
+---
+import { categories } from '../../data/categories';
+import CategoryCard from '../products/CategoryCard.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Icon from '../ui/Icon.astro';
+---
+
+<section class="section-pad border-b border-brown/10 bg-cream">
+  <div class="container-page">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+      <SectionHeading
+        eyebrow="Product categories"
+        title="A pantry with range."
+        description="From everyday snacking to festive sweets and household essentials, the portfolio is designed for breadth without losing focus."
+      />
+      <a href="/products/" class="link-arrow shrink-0 pb-1">
+        View the full portfolio
+        <Icon name="arrow-right" size={14} />
+      </a>
+    </div>
+
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
+      {categories.map((category, index) => (
+        <CategoryCard category={category} featured={index === 0} wide={category.slug === 'puja-oil'} index={index} />
+      ))}
+
+      <a
+        href="/contact/?enquiry=corporate"
+        class="group relative flex min-h-[20rem] flex-col justify-between overflow-hidden border border-brown/20 bg-charcoal p-6 text-ivory transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-[0_28px_55px_rgba(36,34,31,0.16)] sm:min-h-[23rem] sm:p-7"
+        data-reveal
+      >
+        <div class="pointer-events-none absolute -right-24 -top-24 h-56 w-56 rounded-full border border-gold/25" aria-hidden="true"></div>
+        <div>
+          <p class="font-sans text-[0.6rem] font-bold uppercase tracking-[0.18em] text-gold-soft">Other requirements</p>
+          <h3 class="mt-2 font-serif text-[2rem] leading-none text-ivory sm:text-[2.4rem]">Bulk & private label</h3>
+          <p class="mt-4 max-w-[17rem] text-[0.82rem] leading-6 text-white/60">
+            Discuss institutional supply, bulk formats and range requirements directly with our team.
+          </p>
+        </div>
+        <span class="mt-6 inline-flex items-center gap-2 text-[0.64rem] font-bold uppercase tracking-[0.15em] text-gold-soft">
+          Start a conversation
+          <Icon name="arrow-right" size={13} class="transition-transform duration-300 group-hover:translate-x-1" />
+        </span>
+      </a>
+    </div>
+  </div>
+</section>

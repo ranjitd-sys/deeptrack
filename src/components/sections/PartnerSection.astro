@@ -1,0 +1,57 @@
+---
+import Icon from '../ui/Icon.astro';
+---
+
+<section class="section-pad border-b border-brown/10 bg-cream">
+  <div class="container-page">
+    <div class="max-w-3xl">
+      <p class="eyebrow">Partner with us</p>
+      <h2 class="display-lg mt-4">Two ways to grow with Deeplite Foods.</h2>
+      <p class="lede mt-5">Clear commercial paths for channel partners in India and food businesses around the world.</p>
+    </div>
+
+    <div class="mt-10 grid gap-5 lg:grid-cols-2">
+      <article class="group relative flex min-h-[25rem] flex-col overflow-hidden border border-brown/15 bg-parchment p-7 sm:p-10" data-reveal>
+        <div class="pointer-events-none absolute -right-24 -top-32 h-64 w-64 rounded-full border border-gold/25" aria-hidden="true"></div>
+        <span class="flex h-12 w-12 items-center justify-center rounded-full bg-charcoal text-ivory">
+          <Icon name="truck" size={20} />
+        </span>
+        <p class="mt-7 text-[0.6rem] font-bold uppercase tracking-[0.18em] text-gold">Domestic distribution</p>
+        <h3 class="mt-2 font-serif text-[2.2rem] leading-none text-charcoal sm:text-[2.8rem]">Become a Distributor</h3>
+        <p class="mt-4 max-w-md text-sm leading-7 text-muted">
+          Build the Deeplite Foods portfolio in your territory with a multi-category range, brand support and a partnership-led appointment process.
+        </p>
+        <ul class="mt-6 space-y-2.5 text-sm text-ink">
+          <li class="flex items-center gap-2.5"><Icon name="check" size={13} class="text-gold" /> Multi-category portfolio</li>
+          <li class="flex items-center gap-2.5"><Icon name="check" size={13} class="text-gold" /> Territory-led discussion</li>
+          <li class="flex items-center gap-2.5"><Icon name="check" size={13} class="text-gold" /> Business and launch support</li>
+        </ul>
+        <a href="/distributor/" class="link-arrow mt-auto pt-8">
+          Start a distributor application
+          <Icon name="arrow-right" size={14} />
+        </a>
+      </article>
+
+      <article class="group relative flex min-h-[25rem] flex-col overflow-hidden border border-white/10 bg-charcoal p-7 text-ivory sm:p-10" data-reveal data-reveal-delay="1">
+        <div class="pointer-events-none absolute -right-24 -top-32 h-64 w-64 rounded-full border border-gold/30" aria-hidden="true"></div>
+        <span class="flex h-12 w-12 items-center justify-center rounded-full bg-gold text-charcoal">
+          <Icon name="globe" size={20} />
+        </span>
+        <p class="mt-7 text-[0.6rem] font-bold uppercase tracking-[0.18em] text-gold-soft">International supply</p>
+        <h3 class="mt-2 font-serif text-[2.2rem] leading-none text-ivory sm:text-[2.8rem]">Become an Export Partner</h3>
+        <p class="mt-4 max-w-md text-sm leading-7 text-white/55">
+          Explore a long-term Indian food supply relationship for your market, built around product selection, pack formats and dependable planning.
+        </p>
+        <ul class="mt-6 space-y-2.5 text-sm text-white/70">
+          <li class="flex items-center gap-2.5"><Icon name="check" size={13} class="text-gold-soft" /> Importer and distributor partnerships</li>
+          <li class="flex items-center gap-2.5"><Icon name="check" size={13} class="text-gold-soft" /> Consumer and bulk formats</li>
+          <li class="flex items-center gap-2.5"><Icon name="check" size={13} class="text-gold-soft" /> Long-term supply conversations</li>
+        </ul>
+        <a href="/exports/" class="link-arrow mt-auto pt-8 text-gold-soft hover:text-ivory">
+          Start an export enquiry
+          <Icon name="arrow-right" size={14} />
+        </a>
+      </article>
+    </div>
+  </div>
+</section>

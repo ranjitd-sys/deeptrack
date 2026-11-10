@@ -1,0 +1,244 @@
+---
+import { Image } from 'astro:assets';
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import CTASection from '../components/ui/CTASection.astro';
+import Icon from '../components/ui/Icon.astro';
+import PrimaryButton from '../components/ui/PrimaryButton.astro';
+import SecondaryButton from '../components/ui/SecondaryButton.astro';
+import bowl from '../assets/company/soan-papdi-bowl.jpg';
+import lab from '../assets/manufacturing/quality-lab.jpg';
+import production from '../assets/manufacturing/production-line.jpg';
+import { capabilities, journey, leadership } from '../data/company';
+import type { IconName } from '../types/icons';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'About Us', href: '/about/' },
+];
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'About Deeplite Foods',
+  description:
+    'The story, leadership, vision and capabilities of Deeplite Foods, a Pune-based Indian food company.',
+  mainEntity: { '@id': `${Astro.site?.origin ?? 'https://www.devakfoods.com'}/#organization` },
+};
+---
+
+<MainLayout
+  title="About Deeplite Foods | Indian Food Company in Pune"
+  description="Learn about Deeplite Foods — its story, leadership, vision, manufacturing approach and multi-category Indian food portfolio."
+  breadcrumbs={breadcrumbs}
+  structuredData={structuredData}
+>
+  <PageHero
+    eyebrow="About Deeplite Foods"
+    title="Rooted in Indian food. Built for modern markets."
+    description="A Pune-based food company bringing together manufacturing, brands and a partnership-led approach to domestic and international growth."
+    breadcrumbs={breadcrumbs}
+  >
+    <div slot="actions" class="flex flex-wrap gap-3">
+      <PrimaryButton href="/products/">Explore the portfolio</PrimaryButton>
+      <SecondaryButton href="/contact/">Contact our team</SecondaryButton>
+    </div>
+  </PageHero>
+
+  <section class="section-pad border-b border-brown/10 bg-ivory">
+    <div class="container-page grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
+      <div>
+        <SectionHeading
+          eyebrow="Our story"
+          title="A food business built around quality, trust and taste."
+          description="Deeplite Foods grew from a simple conviction: Indian food brands can be both deeply familiar and modern in how they are made, packed and brought to market."
+        />
+        <div class="mt-7 space-y-5 text-[0.94rem] leading-7 text-muted">
+          <p>
+            Founder Jyot Poojara’s FMCG background shaped a business built around sales, distribution and brand building — with professional exposure to PepsiCo, Godfrey Phillips, Marico and Hindustan Unilever.
+          </p>
+          <p>
+            His understanding of the Indian FMCG market and its consumers led to a food business built around quality products, authentic taste and strong distribution. Through the group’s food business, the vision is to build trusted Indian food brands that bring traditional favourites to consumers in a modern, hygienic and accessible format.
+          </p>
+          <p>
+            Today, that vision is expressed through a portfolio spanning snacks, sweets, pantry staples and puja essentials — supported by manufacturing, quality processes and a growing network of business relationships.
+          </p>
+        </div>
+
+        <blockquote class="mt-8 border-l-2 border-gold pl-5">
+          <p class="font-serif text-[1.5rem] italic leading-snug text-brown">“Quality. Trust. Taste.”</p>
+          <footer class="mt-2 text-[0.62rem] font-bold uppercase tracking-[0.16em] text-muted">The Deeplite Foods philosophy</footer>
+        </blockquote>
+      </div>
+
+      <div class="relative" data-reveal>
+        <div class="overflow-hidden border border-brown/12">
+          <Image
+            src={bowl}
+            alt="Soan papdi pieces in a ceramic bowl"
+            widths={[360, 560, 760]}
+            sizes="(min-width: 1024px) 500px, 90vw"
+            class="aspect-[4/4.6] w-full object-cover"
+          />
+        </div>
+        <div class="absolute -bottom-7 -left-4 border border-gold/40 bg-ivory px-6 py-5 shadow-xl sm:left-8">
+          <p class="text-[0.58rem] font-bold uppercase tracking-[0.17em] text-gold">Made for Indian kitchens</p>
+          <p class="mt-2 max-w-[14rem] font-serif text-[1.1rem] leading-snug text-charcoal">Everyday favourites, presented with care.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad border-b border-brown/10 bg-cream">
+    <div class="container-page grid gap-5 lg:grid-cols-2">
+      <article class="border border-brown/12 bg-parchment p-7 sm:p-10" data-reveal>
+        <span class="flex h-11 w-11 items-center justify-center rounded-full border border-gold/35 text-brown">
+          <Icon name="sparkle" size={19} />
+        </span>
+        <p class="mt-7 eyebrow">Vision</p>
+        <h2 class="mt-3 font-serif text-[1.9rem] leading-tight text-charcoal sm:text-[2.3rem]">To build trusted Indian food brands with a modern, accessible expression.</h2>
+        <p class="mt-5 text-sm leading-7 text-muted">
+          The vision is to bring traditional Indian favourites to consumers in a modern, hygienic and accessible format — without losing the taste and familiarity that make them matter.
+        </p>
+      </article>
+
+      <article class="border border-brown/12 bg-parchment p-7 sm:p-10" data-reveal data-reveal-delay="1">
+        <span class="flex h-11 w-11 items-center justify-center rounded-full border border-gold/35 text-brown">
+          <Icon name="compass" size={19} />
+        </span>
+        <p class="mt-7 eyebrow">Mission</p>
+        <h2 class="mt-3 font-serif text-[1.9rem] leading-tight text-charcoal sm:text-[2.3rem]">Quality products, disciplined processes and dependable partnerships.</h2>
+        <p class="mt-5 text-sm leading-7 text-muted">
+          To combine quality ingredients, disciplined manufacturing, thoughtful packaging and reliable distribution so that every brand in the portfolio earns repeat trust.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section-pad border-b border-brown/10 bg-ivory">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Leadership"
+        title="The people behind the business."
+        description="A combination of FMCG brand-building experience and operational, supply-chain and technology expertise."
+      />
+
+      <div class="mt-10 grid gap-5 lg:grid-cols-2">
+        {leadership.map((leader, index) => (
+          <article class="surface-card overflow-hidden" data-reveal data-reveal-delay={String(index + 1)}>
+            <div class="grid sm:grid-cols-[10rem_1fr]">
+              <div class="flex min-h-[11rem] items-center justify-center border-b border-brown/10 bg-cream sm:border-b-0 sm:border-r">
+                <div class="flex h-24 w-24 items-center justify-center rounded-full border border-gold/45 bg-ivory">
+                  <span class="font-serif text-[2.4rem] text-brown">{leader.initials}</span>
+                </div>
+              </div>
+              <div class="p-6 sm:p-7">
+                <h2 class="font-serif text-[1.8rem] leading-none text-charcoal">{leader.name}</h2>
+                <p class="mt-2 text-[0.62rem] font-bold uppercase tracking-[0.16em] text-gold">{leader.role}</p>
+                <p class="mt-2 text-[0.7rem] font-medium uppercase tracking-[0.08em] text-muted">{leader.focus}</p>
+                <div class="mt-4 space-y-3 text-[0.82rem] leading-6 text-muted">
+                  {leader.bio.map((paragraph) => <p>{paragraph}</p>)}
+                </div>
+                {leader.quote && (
+                  <p class="mt-4 border-l border-gold/60 pl-3 font-serif text-[0.95rem] italic leading-6 text-brown">“{leader.quote}”</p>
+                )}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad border-b border-brown/10 bg-cream">
+    <div class="container-page grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+      <div class="relative pb-14 pl-5 sm:pl-10" data-reveal>
+        <div class="overflow-hidden border border-brown/15">
+          <Image
+            src={production}
+            alt="Production line in operation at the manufacturing facility"
+            widths={[520, 762]}
+            sizes="(min-width: 1024px) 500px, 90vw"
+            class="h-[24rem] w-full object-cover"
+          />
+        </div>
+        <div class="absolute bottom-0 left-0 w-[48%] border-4 border-cream shadow-2xl">
+          <Image
+            src={lab}
+            alt="Quality team member carrying out a laboratory check"
+            widths={[240, 380, 575]}
+            sizes="220px"
+            class="aspect-[4/5] w-full object-cover"
+          />
+        </div>
+      </div>
+
+      <div>
+        <SectionHeading
+          eyebrow="Manufacturing & operations"
+          title="A stronger operational foundation for the next stage."
+          description="Tejas Poojara’s focus is on strengthening manufacturing, procurement, supply chain and technology-driven business processes, with an emphasis on efficiency, consistency and scalability."
+        />
+        <ul class="mt-7 grid gap-3 sm:grid-cols-2">
+          {['Manufacturing oversight', 'Procurement & supply chain', 'Production planning', 'Inventory & distribution systems'].map((item) => (
+            <li class="flex items-start gap-2.5 border border-brown/12 bg-parchment px-4 py-3 text-[0.8rem] text-ink">
+              <Icon name="check" size={13} class="mt-0.5 shrink-0 text-gold" />
+              {item}
+            </li>
+          ))}
+        </ul>
+        <p class="mt-6 border-l-2 border-gold pl-4 font-serif text-[1.1rem] italic leading-7 text-brown">
+          “Technology creates the systems; people and processes turn them into results.”
+        </p>
+        <a href="/quality/" class="link-arrow mt-6">
+          Explore quality & manufacturing
+          <Icon name="arrow-right" size={14} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad border-b border-brown/10 bg-ivory">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Our journey"
+        title="A direction, not a dated timeline."
+        description="A simple way to understand how the business is thinking about its past, present and next phase."
+      />
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        {journey.map((stage, index) => (
+          <article class="relative overflow-hidden border border-brown/12 bg-parchment p-7 sm:p-8" data-reveal data-reveal-delay={String(index + 1)}>
+            <span class="font-serif text-[3.4rem] leading-none text-gold/35">{stage.number}</span>
+            <p class="mt-4 text-[0.6rem] font-bold uppercase tracking-[0.17em] text-gold">{stage.label}</p>
+            <h3 class="mt-2 font-serif text-[1.6rem] leading-tight text-charcoal">{stage.title}</h3>
+            <p class="mt-3 text-[0.84rem] leading-6 text-muted">{stage.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad border-b border-brown/10 bg-cream">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Company capabilities"
+        title="What the business brings together."
+        description="Portfolio breadth, manufacturing discipline and partnership readiness."
+      />
+      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {capabilities.map((capability, index) => (
+          <article class="border border-brown/12 bg-parchment p-6" data-reveal data-reveal-delay={String((index % 4) + 1)}>
+            <span class="flex h-10 w-10 items-center justify-center rounded-full border border-gold/35 text-brown">
+              <Icon name={capability.icon as IconName} size={17} />
+            </span>
+            <h3 class="mt-5 font-serif text-[1.35rem] leading-tight text-charcoal">{capability.title}</h3>
+            <p class="mt-2 text-[0.8rem] leading-6 text-muted">{capability.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+</MainLayout>

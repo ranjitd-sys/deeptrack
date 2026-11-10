@@ -1,0 +1,181 @@
+---
+import { Image } from 'astro:assets';
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import CTASection from '../components/ui/CTASection.astro';
+import Icon from '../components/ui/Icon.astro';
+import type { IconName } from '../types/icons';
+import PrimaryButton from '../components/ui/PrimaryButton.astro';
+import SecondaryButton from '../components/ui/SecondaryButton.astro';
+import lab from '../assets/manufacturing/quality-lab.jpg';
+import production from '../assets/manufacturing/production-line.jpg';
+import soanPhoto from '../assets/company/soan-papdi-photo.jpg';
+import { qualityPillars } from '../data/company';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Quality', href: '/quality/' },
+];
+
+const focusAreas = [
+  'Carefully sourced ingredients',
+  'Advanced processing',
+  'Hygienic production',
+  'Lab-tested quality focus',
+  'Safe and secure packaging',
+];
+---
+
+<MainLayout
+  title="Quality & Manufacturing | Deeplite Foods"
+  description="See how Deeplite Foods approaches ingredient sourcing, manufacturing, quality control, testing, packaging, storage and dispatch."
+  breadcrumbs={breadcrumbs}
+>
+  <PageHero
+    eyebrow="Quality & manufacturing"
+    title="Quality in every step."
+    description="From ingredient sourcing to the final pack, quality is treated as a process — not a promise. The focus is consistency, hygiene and care at each stage."
+    breadcrumbs={breadcrumbs}
+  >
+    <div slot="actions" class="flex flex-wrap gap-3">
+      <PrimaryButton href="/contact/?enquiry=corporate">Talk to our team</PrimaryButton>
+      <SecondaryButton href="/products/">Explore the portfolio</SecondaryButton>
+    </div>
+  </PageHero>
+
+  <section class="border-b border-brown/10 bg-ivory">
+    <div class="container-page py-12 sm:py-16">
+      <div class="grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
+        <div class="relative overflow-hidden border border-brown/12" data-reveal>
+          <Image
+            src={production}
+            alt="Production line in operation at the manufacturing facility"
+            widths={[620, 762]}
+            sizes="(min-width: 1024px) 720px, 92vw"
+            class="h-[22rem] w-full object-cover sm:h-[31rem]"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/60 via-transparent to-transparent" aria-hidden="true"></div>
+          <div class="absolute bottom-6 left-6 right-6">
+            <p class="text-[0.58rem] font-bold uppercase tracking-[0.18em] text-gold-soft">Production discipline</p>
+            <p class="mt-2 max-w-lg font-serif text-[1.6rem] leading-tight text-ivory sm:text-[2rem]">Defined processes. Consistent output.</p>
+          </div>
+        </div>
+
+        <div class="relative overflow-hidden border border-brown/12" data-reveal data-reveal-delay="1">
+          <Image
+            src={lab}
+            alt="Quality team member carrying out a laboratory check"
+            widths={[380, 575]}
+            sizes="(min-width: 1024px) 420px, 92vw"
+            class="h-[22rem] w-full object-cover sm:h-[31rem]"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/55 via-transparent to-transparent" aria-hidden="true"></div>
+          <div class="absolute bottom-6 left-6 right-6">
+            <p class="text-[0.58rem] font-bold uppercase tracking-[0.18em] text-gold-soft">Testing & QA</p>
+            <p class="mt-2 font-serif text-[1.5rem] leading-tight text-ivory">Checked before it moves forward.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad border-b border-brown/10 bg-cream">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Our quality approach"
+        title="Six stages, one standard."
+        description="A practical view of the areas that shape product quality across the portfolio."
+        align="center"
+      />
+
+      <div class="mt-11 grid gap-px overflow-hidden border border-brown/12 bg-brown/12 sm:grid-cols-2 lg:grid-cols-3">
+        {qualityPillars.map((pillar, index) => (
+          <article class="bg-parchment p-7 sm:p-8" data-reveal data-reveal-delay={String((index % 3) + 1)}>
+            <div class="flex items-center justify-between gap-4">
+              <span class="flex h-11 w-11 items-center justify-center rounded-full border border-gold/35 bg-ivory text-brown">
+                <Icon name={pillar.icon as IconName} size={18} />
+              </span>
+              <span class="font-serif text-[1rem] italic text-gold">{pillar.number}</span>
+            </div>
+            <h2 class="mt-5 font-serif text-[1.5rem] leading-tight text-charcoal">{pillar.title}</h2>
+            <p class="mt-2.5 text-[0.84rem] leading-6 text-muted">{pillar.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad border-b border-brown/10 bg-ivory">
+    <div class="container-page grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
+      <div class="relative" data-reveal>
+        <div class="overflow-hidden border border-brown/12">
+          <Image
+            src={soanPhoto}
+            alt="Soan papdi pieces prepared and arranged for packing"
+            widths={[420, 620, 868]}
+            sizes="(min-width: 1024px) 540px, 92vw"
+            class="aspect-[4/3] w-full object-cover"
+          />
+        </div>
+        <div class="absolute -bottom-6 right-4 border border-gold/40 bg-ivory px-6 py-5 shadow-xl sm:right-8">
+          <p class="text-[0.56rem] font-bold uppercase tracking-[0.17em] text-gold">Quality focus</p>
+          <p class="mt-2 font-serif text-[1.05rem] italic text-brown">Care at every stage.</p>
+        </div>
+      </div>
+
+      <div>
+        <SectionHeading
+          eyebrow="The catalogue standard"
+          title="A quality message repeated across the range."
+          description="The company catalogue presents a consistent quality focus across products — from sourcing and processing to packaging."
+        />
+        <ul class="mt-7 grid gap-3 sm:grid-cols-2">
+          {focusAreas.map((area) => (
+            <li class="flex items-start gap-2.5 border border-brown/12 bg-parchment px-4 py-3 text-[0.8rem] text-ink">
+              <Icon name="check" size={13} class="mt-0.5 shrink-0 text-gold" />
+              {area}
+            </li>
+          ))}
+        </ul>
+        <p class="mt-6 border-l-2 border-gold pl-4 text-[0.78rem] leading-6 text-muted">
+          These are process focus areas, not certification claims. Any certification or registration information should be published only after company approval.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <PrimaryButton href="/contact/?enquiry=corporate">Quality enquiry</PrimaryButton>
+          <SecondaryButton href="/about/">About the company</SecondaryButton>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad border-b border-brown/10 bg-cream">
+    <div class="container-page grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <SectionHeading
+        eyebrow="Storage & dispatch"
+        title="The process does not end at packing."
+        description="Storage and dispatch practices are part of the quality chain, helping maintain product condition as it moves into the market."
+      />
+      <div class="grid gap-4 sm:grid-cols-2">
+        {[
+          { icon: 'box', title: 'Packaging', text: 'Formats selected to protect the product and suit the channel.' },
+          { icon: 'shield', title: 'Storage', text: 'Organised storage practices designed for product condition.' },
+          { icon: 'truck', title: 'Dispatch', text: 'Planned movement into distribution and partner networks.' },
+          { icon: 'check', title: 'Traceability', text: 'Process records support consistency and accountability.' },
+        ].map((item, index) => (
+          <article class="border border-brown/12 bg-parchment p-6" data-reveal data-reveal-delay={String((index % 2) + 1)}>
+            <span class="flex h-10 w-10 items-center justify-center rounded-full border border-gold/35 text-brown"><Icon name={item.icon as IconName} size={16} /></span>
+            <h2 class="mt-4 font-serif text-[1.35rem] leading-tight text-charcoal">{item.title}</h2>
+            <p class="mt-2 text-[0.8rem] leading-6 text-muted">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    eyebrow="Quality & partnerships"
+    title="Interested in the details behind the product?"
+    description="Speak to our team about product specifications, trade requirements and partnership fit."
+  />
+</MainLayout>

@@ -1,0 +1,66 @@
+---
+import { site } from '../../data/site';
+import FormField from './FormField.astro';
+import Icon from '../ui/Icon.astro';
+
+const endpoint = site.forms.contact;
+const enquiryTypes = [
+  { value: 'general', label: 'General enquiry' },
+  { value: 'distributor', label: 'Distributor enquiry' },
+  { value: 'export', label: 'Export enquiry' },
+  { value: 'corporate', label: 'Corporate / bulk enquiry' },
+  { value: 'product', label: 'Product enquiry' },
+];
+---
+
+<form
+  class="surface-card p-6 sm:p-8"
+  id="enquiry"
+  data-business-form
+  action={endpoint || `mailto:${site.email}?subject=Website%20enquiry`}
+  method="post"
+  enctype="text/plain"
+  data-endpoint={endpoint}
+  data-email={site.email}
+  data-subject="Website enquiry — Deeplite Foods"
+  data-success="Thank you. Your enquiry has been received."
+  novalidate
+>
+  <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
+  <div class="grid gap-x-5 gap-y-4 sm:grid-cols-2">
+    <FormField label="Full name" name="fullName" required autocomplete="name" placeholder="Your name" />
+    <FormField label="Email" name="email" type="email" required autocomplete="email" placeholder="you@company.com" />
+    <FormField label="Phone / WhatsApp" name="phone" type="tel" autocomplete="tel" placeholder="Optional" />
+    <FormField label="Enquiry type" name="enquiryType" type="select" required placeholder="Select enquiry type" options={enquiryTypes} />
+  </div>
+
+  <div class="mt-4">
+    <FormField label="Message" name="message" type="textarea" required rows={5} placeholder="How can we help?" />
+  </div>
+
+  <div class="mt-2">
+    <label class="flex cursor-pointer items-start gap-3 text-[0.78rem] leading-6 text-muted">
+      <input type="checkbox" name="consent" required class="mt-1 h-4 w-4 shrink-0 accent-[#58351f]" data-field />
+      <span>I agree to be contacted by Deeplite Foods about this enquiry.</span>
+    </label>
+    <span class="field-error" data-error-for="consent" aria-live="polite"></span>
+  </div>
+
+  <div class="mt-5 flex flex-col gap-3 border-t border-brown/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
+    <p class="max-w-[19rem] text-[0.68rem] leading-5 text-muted">
+      {endpoint
+        ? 'Your details are submitted securely to the Deeplite Foods enquiry endpoint.'
+        : 'This form opens your email app to send the enquiry. No data is stored on this website.'}
+    </p>
+    <button type="submit" class="btn btn-primary shrink-0">
+      Send Enquiry
+      <Icon name="arrow-right" size={14} />
+    </button>
+  </div>
+
+  <noscript>
+    <p class="mt-4 border-l-2 border-gold bg-cream px-4 py-3 text-sm leading-6 text-ink">Enquiries require JavaScript for inline validation. Please email <a class="font-semibold underline" href="mailto:info@devakfoods.com?subject=Website%20enquiry">info@devakfoods.com</a> if the form does not work.</p>
+  </noscript>
+  <p class="mt-4 hidden border-l-2 border-gold bg-cream px-4 py-3 text-sm leading-6 text-ink" data-form-status role="status" aria-live="polite"></p>
+</form>
